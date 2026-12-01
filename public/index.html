@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andréa Balduino — Estrategista de Conteúdo e Marketing Digital</title>
+  <meta name="description" content="Andréa Balduino, fundadora da AB Marketing Estratégico. Estratégia de conteúdo, social media, posicionamento digital, palestras e parcerias. Criatividade com ponto de vista, sustentada por análise.">
+  <meta name="author" content="Andréa Balduino">
+  <meta name="theme-color" content="#140A1B">
+  <meta name="color-scheme" content="dark light">
+  <!-- Tema: aplica antes de pintar a página (evita "piscar"). Padrão: escuro. -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("ab-theme"); } catch (e) {}
+      var q = /[?&]tema=(claro|escuro)/.exec(location.search);
+      if (q) t = q[1] === "claro" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+      // Animações: ligadas por padrão; o visitante pode desligar no botão ao lado do tema.
+      var m = null;
+      try { m = localStorage.getItem("ab-motion"); } catch (e) {}
+      var qm = /[?&]animacoes=(on|off)/.exec(location.search);
+      if (qm) m = qm[1];
+      document.documentElement.setAttribute("data-motion", m === "off" ? "off" : "on");
+    })();
+  </script>
+  <!-- PENDENTE: trocar pelo domínio definitivo -->
+  <link rel="canonical" href="https://andreabalduino.netlify.app/">
+
+  <!-- Google Search Console — PENDENTE: colar o código de verificação -->
+  <!-- <meta name="google-site-verification" content="SEU_CODIGO_AQUI"> -->
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Andréa Balduino">
+  <meta property="og:title" content="Andréa Balduino — Estrategista de Conteúdo e Marketing Digital">
+  <meta property="og:description" content="Comunicação estratégica, criatividade e conteúdo para construir marcas com identidade.">
+  <meta property="og:url" content="https://andreabalduino.netlify.app/">
+  <meta property="og:image" content="https://andreabalduino.netlify.app/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Andréa Balduino — Estrategista de Conteúdo e Marketing Digital">
+  <meta name="twitter:description" content="Comunicação estratégica, criatividade e conteúdo para construir marcas com identidade.">
+  <meta name="twitter:image" content="https://andreabalduino.netlify.app/assets/img/og-image.jpg">
+
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/gelica-regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-400.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Andréa Balduino",
+    "jobTitle": "Estrategista de Conteúdo e Marketing Digital",
+    "email": "mailto:andreabalduino.mkt@gmail.com",
+    "url": "https://andreabalduino.netlify.app/",
+    "image": "https://andreabalduino.netlify.app/assets/img/og-image.jpg",
+    "worksFor": { "@type": "Organization", "name": "AB Marketing Estratégico" },
+    "knowsAbout": ["Estratégia de conteúdo", "Social media", "Marketing digital", "Storytelling", "Posicionamento digital", "Tráfego pago", "SEO local"]
+  }
+  </script>
+
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <div class="topbar" id="topo">
+    <p>Agenda aberta para projetos, palestras e parcerias <span aria-hidden="true">✦</span> <a href="#contato">fale comigo</a></p>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Andréa Balduino, Marketing Estratégico: voltar ao início">
+        <img class="logo-on-dark" src="assets/brand/logo-andrea-branco.png" alt="" width="917" height="162">
+        <img class="logo-on-light" src="assets/brand/logo-andrea-preto.png" alt="" width="917" height="162">
+      </a>
+      <div class="header-actions">
+        <button class="motion-toggle" type="button" aria-pressed="false" aria-label="Desativar animações" title="Desativar animações">
+          <!-- animações ligadas: brilho; desligadas: pausa -->
+          <svg class="ic-motion-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+          <svg class="ic-motion-off" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1.2"/><rect x="13.5" y="5" width="3.5" height="14" rx="1.2"/></svg>
+        </button>
+        <button class="theme-toggle" type="button" aria-label="Mudar para o tema claro" title="Mudar tema">
+          <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+          <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+        </button>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+          <span></span><span></span>
+        </button>
+      </div>
+      <nav id="menu" class="nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#palestras">Palestras</a></li>
+          <li><a href="#parcerias">Parcerias</a></li>
+          <li><a href="#portfolio">Portfólio</a></li>
+          <li><a href="#contato" class="btn btn-yellow btn-sm">Vamos conversar</a></li>
+        </ul>
+        <div class="nav-extra" aria-hidden="true">
+          <p class="script">criatividade com ponto de vista</p>
+          <img class="nav-sticker spin" src="assets/brand/selo-rosa.png" alt="">
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ============ 01 — INÍCIO ============ -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="blobs" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+      <img class="deco float deco-hero-1" data-parallax="-0.15" src="assets/brand/brilho-lilas.png" alt="" aria-hidden="true">
+      <img class="deco float deco-hero-2" data-parallax="0.2" src="assets/brand/brilho-laranja.png" alt="" aria-hidden="true">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="script hero-hi reveal">oi eu sou a</p>
+          <h1 id="hero-title" class="hero-title">
+            <span class="line reveal">Andréa</span>
+            <span class="line line-2 reveal">Balduino</span>
+          </h1>
+          <p class="hero-role reveal">Fundadora da AB Marketing Estratégico <span aria-hidden="true">·</span> Estrategista de Conteúdo e Marketing Digital</p>
+          <p class="hero-lede reveal">Comunicação <span class="ul">estratégica</span>, criatividade e conteúdo para construir marcas com <mark class="hl">identidade.</mark></p>
+          <p class="hero-intro reveal">Transformo cenários, comportamentos e oportunidades em <strong>estratégias e narrativas com intenção</strong>, para que o conteúdo vire posicionamento, e não só volume de posts.</p>
+          <div class="hero-actions reveal">
+            <a href="#servicos" class="btn btn-yellow">Conhecer os serviços <span class="arrow" aria-hidden="true">→</span></a>
+            <a href="#sobre" class="btn btn-ghost">Minha trajetória</a>
+          </div>
+          <p class="script hero-note reveal">interpretar antes de executar</p>
+        </div>
+
+        <div class="hero-visual reveal" data-tilt-scene>
+          <svg class="hero-star" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 0l18 52 52-22-22 52 52 18-52 18 22 52-52-22-18 52-18-52-52 22 22-52L0 100l52-18L30 30l52 22z"/></svg>
+          <div class="hero-ring" aria-hidden="true"></div>
+          <figure class="hero-photo">
+            <!-- PROVISÓRIA (recorte da apresentação da identidade). Substituir pela foto profissional. -->
+            <img src="assets/img/andrea-provisoria.webp" alt="Andréa Balduino sorrindo, segurando um tablet" width="680" height="520" fetchpriority="high">
+          </figure>
+          <span class="chip-float cf-1"><img src="assets/brand/coracao-p.png" alt="" width="18" height="18"> estratégia</span>
+          <span class="chip-float cf-2"><img src="assets/brand/play.png" alt="" width="18" height="18"> conteúdo</span>
+          <span class="chip-float cf-3"><img src="assets/brand/brilho-laranja.png" alt="" width="16" height="16"> posicionamento</span>
+          <img class="sticker wobble st-hero-ab" src="assets/brand/estrela-ab.png" alt="" aria-hidden="true">
+          <img class="sticker float st-hero-balao" src="assets/brand/balao.png" alt="" aria-hidden="true">
+        </div>
+      </div>
+      <a href="#sobre" class="scroll-cue" aria-label="Rolar para a próxima seção"><span></span></a>
+    </section>
+
+    <!-- Fitas cruzadas: movem-se com a rolagem (js/main.js → initTapes) -->
+    <div class="tapes" aria-hidden="true">
+      <div class="tape tape-a"><div class="tape-track" data-dir="-1">
+        <div class="tape-set"><span>conteúdo com intenção</span><i>✦</i><span>seja referência</span><i>✦</i><span>do perfil ao posicionamento</span><i>✦</i><span>estratégia antes do post</span><i>✦</i><span>narrativas que conectam</span><i>✦</i></div>
+      </div></div>
+      <div class="tape tape-b"><div class="tape-track" data-dir="1">
+        <div class="tape-set"><span>social media</span><i>✦</i><span>copy</span><i>✦</i><span>tráfego pago</span><i>✦</i><span>branding</span><i>✦</i><span>SEO local</span><i>✦</i><span>palestras</span><i>✦</i><span>parcerias</span><i>✦</i></div>
+      </div></div>
+    </div>
+
+    <!-- ============ Pra quem ============ -->
+    <section class="section forwho" aria-labelledby="forwho-title">
+      <div class="container forwho-grid">
+        <div class="forwho-head">
+          <p class="script reveal">pra quem</p>
+          <h2 id="forwho-title" class="h2 split">Meu trabalho faz sentido <mark class="hl">pra você que:</mark></h2>
+          <img class="forwho-stamp spin" src="assets/brand/selo-branco.png" alt="" aria-hidden="true">
+        </div>
+        <ol class="checklist">
+          <li class="reveal">posta com frequência, mas sente que a marca <strong>não é lembrada</strong>;</li>
+          <li class="reveal">quer que o conteúdo traduza o <strong>posicionamento</strong>, e não só preencha o calendário;</li>
+          <li class="reveal">precisa de <strong>estratégia antes da execução</strong>: entender público, cenário e oportunidade;</li>
+          <li class="reveal">quer vender com narrativa, <strong>sem parecer "mais um"</strong> no feed;</li>
+          <li class="reveal">organiza um evento e procura alguém que fale de marketing com <strong>repertório e prática</strong>;</li>
+          <li class="reveal">é uma marca em busca de <strong>conteúdo com voz própria</strong> para campanhas e parcerias.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 02 — SOBRE MIM ============ -->
+    <section class="section about" id="sobre" aria-labelledby="sobre-title">
+      <div class="container about-grid">
+        <div class="polaroids reveal" aria-label="Fotos de Andréa Balduino">
+          <!-- PENDENTE: trocar placeholders por fotos (bastidores, palestras, trabalho) -->
+          <figure class="polaroid p1">
+            <img src="assets/img/andrea-polaroid.webp" alt="Retrato de Andréa Balduino" width="340" height="420" loading="lazy">
+            <figcaption class="script">eu mesma</figcaption>
+          </figure>
+          <figure class="polaroid p2"><div class="ph ph-orange"><img src="assets/brand/ab-branco.png" alt="" width="250" height="138"></div><figcaption class="script">bastidores</figcaption></figure>
+          <figure class="polaroid p3"><div class="ph ph-lilac"><img src="assets/brand/play.png" alt="" width="102" height="101"></div><figcaption class="script">no palco</figcaption></figure>
+          <img class="sticker spin st-about" src="assets/brand/selo-rosa.png" alt="" aria-hidden="true">
+          <img class="sticker wobble st-about-2" src="assets/brand/like.png" alt="" aria-hidden="true">
+        </div>
+
+        <div class="about-text">
+          <p class="script reveal">sobre mim</p>
+          <h2 id="sobre-title" class="h2 split">Da análise <em>à narrativa</em></h2>
+          <p class="about-lead reveal">Sou Andréa Balduino, profissional de comunicação e marketing digital, com atuação em análise de mídias sociais, estratégia de conteúdo, criatividade e construção de comunidades digitais.</p>
+          <p class="reveal">Minha experiência com comunicação institucional fortalece a minha visão sobre reputação, relacionamento e análise de performance. Como fundadora da <strong>AB Marketing Estratégico</strong>, levo essa visão para marcas, empreendedores e projetos que querem se comunicar com mais clareza e propósito.</p>
+          <p class="reveal">Meu trabalho começa antes da publicação: envolve entender cenários, interpretar comportamentos, identificar oportunidades e transformar tudo isso em estratégias e narrativas com intenção.</p>
+        </div>
+      </div>
+
+      <!-- Selos: Interpretar, Posicionar, Conectar -->
+      <div class="container">
+        <ul class="seals" aria-label="Como eu trabalho">
+          <li class="seal seal-orange reveal">
+            <div class="seal-badge" aria-hidden="true">
+              <svg viewBox="0 0 120 120"><defs><path id="sp1" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text><textPath href="#sp1" textLength="290" lengthAdjust="spacing">INTERPRETAR ✦ INTERPRETAR ✦ INTERPRETAR ✦</textPath></text></svg>
+              <img src="assets/brand/globo.png" alt="">
+            </div>
+            <div>
+              <span class="seal-n">01</span>
+              <h3>Interpretar</h3>
+              <p>Leitura de cenário, público e dados antes de qualquer peça.</p>
+            </div>
+          </li>
+          <li class="seal seal-pink reveal">
+            <div class="seal-badge" aria-hidden="true">
+              <svg viewBox="0 0 120 120"><defs><path id="sp2" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text><textPath href="#sp2" textLength="290" lengthAdjust="spacing">POSICIONAR ✦ POSICIONAR ✦ POSICIONAR ✦</textPath></text></svg>
+              <img src="assets/brand/estrela-ab.png" alt="">
+            </div>
+            <div>
+              <span class="seal-n">02</span>
+              <h3>Posicionar</h3>
+              <p>Conteúdo que constrói reconhecimento, e não só alcance.</p>
+            </div>
+          </li>
+          <li class="seal seal-lilac reveal">
+            <div class="seal-badge" aria-hidden="true">
+              <svg viewBox="0 0 120 120"><defs><path id="sp3" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text><textPath href="#sp3" textLength="290" lengthAdjust="spacing">CONECTAR ✦ CONECTAR ✦ CONECTAR ✦ CONECTAR ✦</textPath></text></svg>
+              <img src="assets/brand/coracao.png" alt="">
+            </div>
+            <div>
+              <span class="seal-n">03</span>
+              <h3>Conectar</h3>
+              <p>Narrativas que aproximam marcas das suas comunidades.</p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="manifesto reveal">
+          <img class="sticker spin st-man" src="assets/brand/flor.png" alt="" aria-hidden="true">
+          <p class="manifesto-label"><span class="pill pill-pink">no que eu acredito</span></p>
+          <p class="manifesto-text">Comunicação digital não deve ser apenas sobre aparecer, mas sobre construir identidade, gerar reconhecimento e criar conexões.</p>
+          <p class="manifesto-big">Acredito na <span class="hl hl-pink">criatividade com ponto de vista</span>, sustentada por <span class="ul ul-yellow">análise.</span></p>
+          <div class="manifesto-actions">
+            <a href="#contato" class="btn btn-yellow" data-interest="Projetos e consultorias" data-origin="Sobre mim">Vamos trabalhar juntos? <span class="arrow" aria-hidden="true">→</span></a>
+            <span class="script">criatividade com ponto de vista</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 — SERVIÇOS ============ -->
+    <section class="section services" id="servicos" aria-labelledby="servicos-title">
+      <div class="bigword loop" data-speed="30" aria-hidden="true"><div class="loop-track"><span class="loop-set">estratégia ✦ conteúdo ✦ posicionamento ✦ </span></div></div>
+      <img class="sticker float st-sv1" data-parallax="-0.12" src="assets/brand/marketing.png" alt="" aria-hidden="true">
+      <img class="sticker wobble st-sv2" data-parallax="0.1" src="assets/brand/brilho-lilas.png" alt="" aria-hidden="true">
+      <div class="container">
+        <header class="center-head">
+          <p class="script reveal">como posso ajudar</p>
+          <h2 id="servicos-title" class="h2 split">Serviços</h2>
+          <p class="lede reveal">Soluções que começam na estratégia e chegam à execução, <mark class="hl">sem reduzir a comunicação a uma agenda de postagens.</mark></p>
+        </header>
+
+        <div class="cards">
+          <article class="card tilt reveal" style="--c: var(--comunicacao)">
+            <div class="card-top"><span class="card-n">01</span><span class="card-icon"><img src="assets/brand/estrela-ab.png" alt=""></span></div>
+            <h3>Consultoria de posicionamento</h3>
+            <p>O ponto de partida: <strong>interpretar antes de executar</strong>. Diagnóstico da marca, do público e do cenário para transformar conteúdo em posicionamento, não em volume.</p>
+            <ul class="card-tags"><li>Diagnóstico</li><li>Público</li><li>Narrativa de marca</li></ul>
+            <a href="#contato" class="card-link" data-interest="Projetos e consultorias" data-origin="Serviços — Consultoria de posicionamento">Quero este <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card tilt reveal" style="--c: var(--estrategia)">
+            <div class="card-top"><span class="card-n">02</span><span class="card-icon"><img src="assets/brand/balao.png" alt=""></span></div>
+            <h3>Social media</h3>
+            <p>Gestão de perfis, planejamento e estratégia de conteúdo. Linha editorial, calendário e acompanhamento de performance com análise contínua.</p>
+            <ul class="card-tags"><li>Gestão de perfis</li><li>Calendário</li><li>Análise</li></ul>
+            <a href="#contato" class="card-link" data-interest="Contratação de serviços" data-origin="Serviços — Social media">Quero este <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card tilt reveal" style="--c: var(--narrativa)">
+            <div class="card-top"><span class="card-n">03</span><span class="card-icon"><img src="assets/brand/coracao.png" alt=""></span></div>
+            <h3>Produção de conteúdo e copy</h3>
+            <p>Legendas, ganchos, roteiros e carrosséis escritos com intenção: narrativas que prendem a atenção e sustentam a mensagem da marca.</p>
+            <ul class="card-tags"><li>Legendas</li><li>Ganchos</li><li>Roteiros</li><li>Carrosséis</li></ul>
+            <a href="#contato" class="card-link" data-interest="Contratação de serviços" data-origin="Serviços — Conteúdo e copy">Quero este <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card tilt reveal" style="--c: var(--inspiracao)">
+            <div class="card-top"><span class="card-n">04</span><span class="card-icon"><img src="assets/brand/play.png" alt=""></span></div>
+            <h3>Tráfego pago</h3>
+            <p>Campanhas no Meta Ads (Facebook e Instagram) planejadas a partir do objetivo do negócio, com segmentação, criativos e otimização.</p>
+            <ul class="card-tags"><li>Meta Ads</li><li>Segmentação</li><li>Otimização</li></ul>
+            <a href="#contato" class="card-link" data-interest="Contratação de serviços" data-origin="Serviços — Tráfego pago">Quero este <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card tilt reveal" style="--c: var(--criatividade-light)">
+            <div class="card-top"><span class="card-n">05</span><span class="card-icon"><img src="assets/brand/flor.png" alt=""></span></div>
+            <h3>Design e branding</h3>
+            <p>Identidade visual, logos, posts e embalagens, desenvolvidos em parceria com designer, com direção estratégica de ponta a ponta.</p>
+            <ul class="card-tags"><li>Identidade visual</li><li>Logos</li><li>Embalagens</li></ul>
+            <a href="#contato" class="card-link" data-interest="Contratação de serviços" data-origin="Serviços — Design e branding">Quero este <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card tilt reveal" style="--c: var(--estrategia)">
+            <div class="card-top"><span class="card-n">06</span><span class="card-icon"><img src="assets/brand/globo.png" alt=""></span></div>
+            <h3>Google Meu Negócio <small>SEO local</small></h3>
+            <p>Otimização do perfil da empresa no Google para ser encontrada por quem está perto e pronto para comprar.</p>
+            <ul class="card-tags"><li>Perfil otimizado</li><li>Buscas locais</li></ul>
+            <a href="#contato" class="card-link" data-interest="Contratação de serviços" data-origin="Serviços — Google Meu Negócio">Quero este <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+
+        <div class="center-cta reveal">
+          <a href="#contato" class="btn btn-yellow btn-lg" data-interest="Contratação de serviços" data-origin="Serviços">Tenho interesse em contratar <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 — PALESTRAS ============ -->
+    <section class="section talks" id="palestras" aria-labelledby="palestras-title">
+      <img class="sticker float st-talk" data-parallax="-0.1" src="assets/brand/estrela-ab.png" alt="" aria-hidden="true">
+      <div class="container talks-grid">
+        <div>
+          <p class="script reveal">vamos subir no palco</p>
+          <h2 id="palestras-title" class="h2 split">Palestras, minicursos <em>e oficinas</em></h2>
+          <p class="lede reveal">Conhecimento compartilhado com a mesma lógica do trabalho: repertório, método e aplicação prática. Para eventos, instituições de ensino, empresas e comunidades.</p>
+
+          <h3 class="mini-title reveal">Temas</h3>
+          <ul class="stickers-list">
+            <li class="s-purple reveal">Marketing digital</li>
+            <li class="s-cream reveal">Estratégia de conteúdo</li>
+            <li class="s-pink reveal">Redes sociais para negócios</li>
+            <li class="s-orange reveal">Storytelling</li>
+            <li class="s-cream reveal">Criatividade e comunicação</li>
+            <li class="s-purple reveal">Construção de comunidades digitais</li>
+            <li class="s-pink reveal">Comunicação e turismo</li>
+          </ul>
+        </div>
+
+        <div class="ticket reveal">
+          <p class="ticket-top"><span>formatos</span><span>✦ AB ✦</span></p>
+          <ol class="format-list">
+            <li>Palestras</li>
+            <li>Minicursos</li>
+            <li>Oficinas</li>
+            <li>Workshops</li>
+            <li>Painéis e mesas-redondas</li>
+            <li>Mediação e participação em eventos</li>
+          </ol>
+          <p class="ticket-note">Cada encontro é adaptado ao público, à duração e ao objetivo do evento. Conte o formato, a data e o perfil dos participantes, e eu preparo uma proposta.</p>
+          <a href="#contato" class="btn btn-ink" data-interest="Palestras" data-origin="Palestras, minicursos e oficinas">Quero convidar Andréa <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 — PUBLICIDADE E PARCERIAS (Caminho B: e-mail) ============ -->
+    <section class="section partners" id="parcerias" aria-labelledby="parcerias-title">
+      <div class="container">
+        <div class="zig-card reveal">
+          <img class="sticker float st-p1" src="assets/brand/globo.png" alt="" aria-hidden="true">
+          <img class="sticker wobble st-p2" src="assets/brand/like.png" alt="" aria-hidden="true">
+          <div class="partners-grid">
+            <div>
+              <p class="script">marcas e parcerias</p>
+              <h2 id="parcerias-title" class="h2">Publicidade <em>e parcerias</em></h2>
+              <p class="lede">Marcas não precisam só de alcance: precisam de uma <mark class="hl hl-cream">história bem contada.</mark> Desenvolvo narrativas e conteúdos estratégicos que traduzem o que a sua marca é, com a voz de quem entende comunicação por dentro.</p>
+              <a class="btn btn-ink" href="mailto:andreabalduino.mkt@gmail.com?subject=Proposta%20de%20publicidade%20e%20parceria%20%E2%80%94%20Andr%C3%A9a%20Balduino">Vamos conversar sobre uma parceria <span class="arrow" aria-hidden="true">→</span></a>
+              <p class="partners-mail">ou escreva para <a href="mailto:andreabalduino.mkt@gmail.com?subject=Proposta%20de%20publicidade%20e%20parceria%20%E2%80%94%20Andr%C3%A9a%20Balduino">andreabalduino.mkt@gmail.com</a></p>
+            </div>
+            <div>
+              <p class="dotted-label">formatos</p>
+              <ul class="partner-formats">
+                <li><span>01</span>Publiposts</li>
+                <li><span>02</span>Campanhas publicitárias</li>
+                <li><span>03</span>Conteúdo patrocinado</li>
+                <li><span>04</span>Cobertura de eventos</li>
+                <li><span>05</span>Presença em eventos e ativações</li>
+                <li><span>06</span>Projetos de comunicação e parcerias institucionais</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 — PORTFÓLIO ============ -->
+    <section class="section portfolio" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="container">
+        <header class="center-head">
+          <p class="script reveal">trabalhos com assinatura</p>
+          <h2 id="portfolio-title" class="h2 split">Portfólio <em>e experiências</em></h2>
+        </header>
+
+        <div class="carousel reveal">
+          <button class="car-btn car-prev" aria-label="Projeto anterior">←</button>
+          <!-- Para adicionar um projeto: duplique um <article class="case">. -->
+          <div class="car-track" tabindex="0" aria-label="Projetos">
+            <article class="case">
+              <div class="case-media">
+                <div class="shots" style="--clr: var(--narrativa)">
+                  <!-- PENDENTE: imagens do projeto. Troque o <div class="shot-ph"> por <img src="assets/img/portfolio/arquivo.webp" alt="descrição"> -->
+                  <figure class="shot shot-back"><div class="shot-ph"></div></figure>
+                  <figure class="shot shot-main"><div class="shot-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span>imagem do projeto</span></div></figure>
+                </div>
+                <img class="sticker float st-case" src="assets/brand/play.png" alt="" aria-hidden="true">
+              </div>
+              <div class="case-body">
+                <span class="pill pill-lilac">Projetos e estratégias · Tráfego pago</span>
+                <h3 class="case-name">CJ Eventos</h3>
+                <p class="dotted-label">projeto</p>
+                <p>Planejamento e gestão de campanhas no Meta Ads (Facebook e Instagram) para divulgação dos eventos.</p>
+                <p class="dotted-label">participação</p>
+                <ul class="case-chips"><li>Estratégia</li><li>Segmentação</li><li>Otimização de campanhas</li></ul>
+                <!-- Resultados (quando houver):
+                <ul class="stats"><li><b>0</b><span>métrica</span></li></ul> -->
+              </div>
+            </article>
+
+            <article class="case">
+              <div class="case-media">
+                <div class="shots" style="--clr: var(--inspiracao)">
+                  <!-- PENDENTE: imagens do projeto. Troque o <div class="shot-ph"> por <img src="assets/img/portfolio/arquivo.webp" alt="descrição"> -->
+                  <figure class="shot shot-back"><div class="shot-ph"></div></figure>
+                  <figure class="shot shot-main"><div class="shot-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span>imagem do projeto</span></div></figure>
+                </div>
+                <img class="sticker float st-case" src="assets/brand/globo.png" alt="" aria-hidden="true">
+              </div>
+              <div class="case-body">
+                <span class="pill pill-lilac">Projetos e estratégias · SEO local</span>
+                <h3 class="case-name">Clínica Nara Mendes</h3>
+                <p class="dotted-label">projeto</p>
+                <p>Otimização do perfil no Google Meu Negócio para fortalecer a presença local da clínica nas buscas.</p>
+                <p class="dotted-label">participação</p>
+                <ul class="case-chips"><li>Google Meu Negócio</li><li>SEO local</li></ul>
+              </div>
+            </article>
+
+            <article class="case">
+              <div class="case-media">
+                <div class="shots" style="--clr: var(--comunicacao)">
+                  <!-- PENDENTE: imagens do projeto. Troque o <div class="shot-ph"> por <img src="assets/img/portfolio/arquivo.webp" alt="descrição"> -->
+                  <figure class="shot shot-back"><div class="shot-ph"></div></figure>
+                  <figure class="shot shot-main"><div class="shot-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span>imagem do projeto</span></div></figure>
+                </div>
+                <img class="sticker float st-case" src="assets/brand/balao.png" alt="" aria-hidden="true">
+              </div>
+              <div class="case-body">
+                <span class="pill pill-lilac">Projetos e estratégias · SEO local</span>
+                <h3 class="case-name">Erilane Rufino</h3>
+                <p class="dotted-label">projeto</p>
+                <p>Otimização do perfil no Google Meu Negócio para ampliar a visibilidade nas buscas locais.</p>
+                <p class="dotted-label">participação</p>
+                <ul class="case-chips"><li>Google Meu Negócio</li><li>SEO local</li></ul>
+              </div>
+            </article>
+
+            <article class="case">
+              <div class="case-media">
+                <div class="shots" style="--clr: var(--estrategia)">
+                  <!-- PENDENTE: imagens do projeto. Troque o <div class="shot-ph"> por <img src="assets/img/portfolio/arquivo.webp" alt="descrição"> -->
+                  <figure class="shot shot-back"><div class="shot-ph"></div></figure>
+                  <figure class="shot shot-main"><div class="shot-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span>imagem do projeto</span></div></figure>
+                </div>
+                <img class="sticker float st-case" src="assets/brand/coracao.png" alt="" aria-hidden="true">
+              </div>
+              <div class="case-body">
+                <span class="pill pill-lilac">Projetos e estratégias · SEO local</span>
+                <h3 class="case-name">Ery Rufino</h3>
+                <p class="dotted-label">projeto</p>
+                <p>Otimização do perfil no Google Meu Negócio para ampliar a visibilidade nas buscas locais.</p>
+                <p class="dotted-label">participação</p>
+                <ul class="case-chips"><li>Google Meu Negócio</li><li>SEO local</li></ul>
+              </div>
+            </article>
+
+            <article class="case case--pending">
+              <div class="case-media">
+                <div class="shots" style="--clr: var(--comunicacao)">
+                  <!-- PENDENTE: imagens do projeto. Troque o <div class="shot-ph"> por <img src="assets/img/portfolio/arquivo.webp" alt="descrição"> -->
+                  <figure class="shot shot-back"><div class="shot-ph"></div></figure>
+                  <figure class="shot shot-main"><div class="shot-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span>imagem do projeto</span></div></figure>
+                </div>
+              </div>
+              <div class="case-body">
+                <span class="pill pill-lilac">Eventos e palestras · Projetos autorais</span>
+                <h3 class="case-name">Em breve</h3>
+                <p>Espaço reservado para cases de comunicação institucional, palestras, eventos e projetos autorais.</p>
+              </div>
+            </article>
+          </div>
+          <button class="car-btn car-next" aria-label="Próximo projeto">→</button>
+          <div class="car-dots" aria-hidden="true"></div>
+        </div>
+
+        <div class="center-cta reveal">
+          <a href="#contato" class="btn btn-yellow btn-lg" data-interest="Projetos e consultorias" data-origin="Portfólio">Vamos desenvolver um projeto? <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faixa de logos: loop da esquerda para a direita (js/main.js → initLogoLoop) -->
+    <div class="clients loop" data-speed="40" data-reverse role="region" aria-label="Marcas atendidas">
+      <div class="loop-track">
+        <ul class="loop-set clients-set">
+          <li><img src="assets/logos/web/cj_eventos.png" alt="CJ Eventos" width="228" height="180" loading="lazy"></li>
+          <li><img src="assets/logos/web/nara_mendes.png" alt="Nara Mendes Fisioterapia e Estética" width="244" height="180" loading="lazy"></li>
+          <li><img src="assets/logos/web/erilane_rufino.png" alt="Erilane Rufino Psicóloga" width="378" height="180" loading="lazy"></li>
+          <li><img src="assets/logos/web/ery_rufino.png" alt="Ery Rufino" width="205" height="180" loading="lazy"></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- DEPOIMENTOS — PENDENTE. Quando houver depoimentos reais, remova o atributo hidden
+         e substitua o texto abaixo.
+    <section class="section love" hidden>
+      <p class="script">client love</p>
+      <blockquote>“Depoimento real aqui.”<cite>Nome, Empresa</cite></blockquote>
+    </section> -->
+
+    <!-- ============ 07 — CONTATO (único lugar com WhatsApp) ============ -->
+    <section class="section contact" id="contato" aria-labelledby="contato-title">
+      <div class="blobs blobs-contact" aria-hidden="true"><span class="b1"></span><span class="b2"></span></div>
+      <div class="container">
+        <header class="center-head">
+          <p class="script reveal">bora conversar</p>
+          <h2 id="contato-title" class="h2 split">Vamos <em>conversar?</em></h2>
+          <p class="lede reveal">Toda boa estratégia começa com uma boa conversa. Conte um pouco sobre o seu projeto, evento ou ideia, e eu retorno com os próximos passos.</p>
+        </header>
+
+        <div class="contact-panel reveal">
+          <aside class="contact-side">
+            <img class="side-stamp spin" src="assets/brand/selo-laranja.png" alt="" aria-hidden="true">
+            <p class="side-title">Como funciona</p>
+            <ol class="steps">
+              <li><b>Você conta</b><span>o que precisa pelo formulário: projeto, evento ou consultoria.</span></li>
+              <li><b>Eu analiso</b><span>o contexto da sua marca antes de responder.</span></li>
+              <li><b>A gente conversa</b><span>sobre o caminho e a proposta ideal.</span></li>
+            </ol>
+
+            <p class="side-title side-title-channels">Outros canais</p>
+            <ul class="channels">
+              <li>
+                <span class="ch-label">E-mail</span>
+                <a href="mailto:andreabalduino.mkt@gmail.com">andreabalduino.mkt@gmail.com</a>
+              </li>
+              <li id="whatsapp-item" hidden>
+                <span class="ch-label">WhatsApp</span>
+                <a id="whatsapp-link" class="btn btn-whats btn-sm" href="#" target="_blank" rel="noopener">Conversar pelo WhatsApp</a>
+              </li>
+              <li>
+                <span class="ch-label">Redes</span>
+                <span class="social" id="social-links"></span>
+              </li>
+            </ul>
+          </aside>
+
+          <form class="contact-form" id="contact-form" novalidate>
+            <input type="hidden" name="origem" id="f-origem" value="Contato (direto)">
+
+            <div class="hp" aria-hidden="true">
+              <label for="f-website">Não preencha este campo</label>
+              <input type="text" id="f-website" name="_honey" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="f-nome">Nome completo <span class="req" aria-hidden="true">*</span></label>
+                <input id="f-nome" name="nome" type="text" autocomplete="name" required minlength="3">
+                <p class="error" id="e-nome" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="f-email">E-mail <span class="req" aria-hidden="true">*</span></label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required>
+                <p class="error" id="e-email" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="field-row field-row-3">
+              <div class="field">
+                <label for="f-telefone">WhatsApp <span class="opt">(opcional)</span></label>
+                <input id="f-telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000">
+              </div>
+              <div class="field">
+                <label for="f-empresa">Empresa <span class="opt">(opcional)</span></label>
+                <input id="f-empresa" name="empresa" type="text" autocomplete="organization">
+              </div>
+              <div class="field">
+                <label for="f-instagram">Seu @ <span class="opt">(opcional)</span></label>
+                <input id="f-instagram" name="instagram" type="text" placeholder="@suamarca">
+              </div>
+            </div>
+
+            <fieldset class="field">
+              <legend>Tipo de interesse <span class="req" aria-hidden="true">*</span></legend>
+              <div class="chips" id="interest-group">
+                <label class="chip"><input type="radio" name="interesse" value="Contratação de serviços" required><span>Contratação de serviços</span></label>
+                <label class="chip"><input type="radio" name="interesse" value="Palestras"><span>Palestras</span></label>
+                <label class="chip"><input type="radio" name="interesse" value="Minicursos e oficinas"><span>Minicursos e oficinas</span></label>
+                <label class="chip"><input type="radio" name="interesse" value="Projetos e consultorias"><span>Projetos e consultorias</span></label>
+                <label class="chip"><input type="radio" name="interesse" value="Outros assuntos"><span>Outros assuntos</span></label>
+              </div>
+              <p class="error" id="e-interesse" role="alert"></p>
+            </fieldset>
+
+            <div class="field-row field-row-msg">
+              <div class="field">
+                <label for="f-mensagem">Conte sobre a sua necessidade <span class="req" aria-hidden="true">*</span></label>
+                <textarea id="f-mensagem" name="mensagem" rows="4" required minlength="10" placeholder="Objetivo, prazo, formato do evento, público…"></textarea>
+                <p class="error" id="e-mensagem" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="f-conheceu">Como me conheceu? <span class="opt">(opcional)</span></label>
+                <select id="f-conheceu" name="conheceu">
+                  <option value="">Selecione</option>
+                  <option>Instagram</option>
+                  <option>TikTok</option>
+                  <option>YouTube</option>
+                  <option>Spotify</option>
+                  <option>Indicação</option>
+                  <option>Evento ou palestra</option>
+                  <option>Google</option>
+                  <option>Outro</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field consent">
+              <label class="check">
+                <input type="checkbox" id="f-lgpd" name="consentimento_lgpd" value="sim" required>
+                <span>Autorizo o uso dos meus dados para que Andréa Balduino entre em contato sobre esta solicitação. Os dados não serão compartilhados com terceiros nem usados para outros fins, conforme a LGPD (Lei 13.709/2018). <a href="#privacidade" class="privacy-open">Saiba mais</a>.</span>
+              </label>
+              <p class="error" id="e-lgpd" role="alert"></p>
+            </div>
+
+            <button type="submit" class="btn btn-yellow btn-submit">
+              <span class="btn-label">Enviar mensagem</span> <span class="arrow" aria-hidden="true">→</span>
+            </button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-marquee loop" data-speed="60" aria-hidden="true"><div class="loop-track"><span class="loop-set">vamos conversar? ✦ seja referência ✦ </span></div></div>
+    <div class="container footer-inner">
+      <img src="assets/brand/logo-andrea-branco.png" alt="Andréa Balduino, Marketing Estratégico" width="917" height="162" class="footer-logo" loading="lazy">
+      <p class="script footer-script">criatividade com ponto de vista</p>
+      <p class="footer-small">© <span id="year">2026</span> Andréa Balduino · AB Marketing Estratégico. Todos os direitos reservados. · <a href="#privacidade" class="privacy-open">Política de privacidade</a> · <a href="#inicio">Voltar ao topo ↑</a></p>
+    </div>
+  </footer>
+
+  <!-- Voltar ao topo: é um link (funciona mesmo sem JavaScript) com script próprio,
+       independente do js/main.js. Se o script não rodar, o botão fica sempre visível. -->
+  <a class="to-top" id="to-top" href="#topo" aria-label="Voltar ao topo">
+    <svg class="to-top-ring" viewBox="0 0 70 70" aria-hidden="true"><circle class="track" cx="35" cy="35" r="32" pathLength="100"/><circle class="bar" cx="35" cy="35" r="32" pathLength="100"/></svg>
+    <svg class="to-top-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </a>
+  <script>
+    /* Motor de rolagem animada do site (independente do js/main.js).
+       Faz a rolagem quadro a quadro, então funciona mesmo com a "rolagem suave"
+       do navegador desligada ou com as animações do Windows desativadas.
+       Cuida de: botão "voltar ao topo", todos os links internos (#secao)
+       e expõe window.abScroll para o carrossel do portfólio. */
+    (function () {
+      var root = document.documentElement;
+      var raf = window.requestAnimationFrame || function (f) { return setTimeout(function () { f(Date.now()); }, 16); };
+      var caf = window.cancelAnimationFrame || clearTimeout;
+      var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }; // easeInOutCubic
+      var getY = function () { return window.pageYOffset || root.scrollTop || document.body.scrollTop || 0; };
+      var setY = function (y) { root.scrollTop = y; document.body.scrollTop = y; };
+      // Botão "desativar animações" (data-motion="off"): rolagens vão direto ao destino.
+      var motionOff = function () { return root.getAttribute("data-motion") === "off"; };
+
+      /* ---- Rolagem vertical da página ---- */
+      var anim = null;
+      var stop = function () {
+        if (anim !== null) { caf(anim); anim = null; }
+        root.style.scrollBehavior = "";
+        window.removeEventListener("wheel", stop);
+        window.removeEventListener("touchstart", stop);
+        window.removeEventListener("keydown", stop);
+      };
+      var scrollToY = function (target, done) {
+        stop();
+        var from = getY();
+        var max = Math.max(root.scrollHeight, document.body.scrollHeight) - window.innerHeight;
+        target = Math.max(0, Math.min(max, Math.round(target)));
+        var dist = target - from;
+        if (Math.abs(dist) < 2) { if (done) done(); return; }
+        if (motionOff()) {
+          root.style.scrollBehavior = "auto";
+          setY(target);
+          root.style.scrollBehavior = "";
+          if (done) done();
+          return;
+        }
+        var dur = Math.min(1600, Math.max(700, Math.abs(dist) * 0.25)); // proporcional à distância
+        var t0 = null;
+        root.style.scrollBehavior = "auto"; // o CSS tem scroll-behavior: smooth; desliga durante a animação
+        // Se a pessoa rolar, tocar ou usar o teclado durante a animação, ela para.
+        window.addEventListener("wheel", stop, { passive: true });
+        window.addEventListener("touchstart", stop, { passive: true });
+        window.addEventListener("keydown", stop);
+        var step = function (now) {
+          if (t0 === null) t0 = now;
+          var p = Math.min(1, (now - t0) / dur);
+          setY(from + dist * ease(p));
+          if (p < 1) anim = raf(step);
+          else { anim = null; setY(target); stop(); if (done) done(); }
+        };
+        anim = raf(step);
+      };
+      var offsetOf = function (el) {
+        var pad = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+        return el.getBoundingClientRect().top + getY() - pad;
+      };
+
+      /* ---- Rolagem horizontal de um elemento (carrossel) ---- */
+      var scrollElTo = function (el, left, dur) {
+        if (el._abAnim) caf(el._abAnim);
+        var from = el.scrollLeft, dist = left - from;
+        if (Math.abs(dist) < 2) return;
+        if (motionOff()) {
+          var b0 = el.style.scrollBehavior;
+          el.style.scrollBehavior = "auto";
+          el.scrollLeft = left;
+          el.style.scrollBehavior = b0;
+          return;
+        }
+        dur = dur || 650;
+        var snap = el.style.scrollSnapType, beh = el.style.scrollBehavior;
+        el.style.scrollSnapType = "none"; // o "snap" puxaria de volta a cada quadro
+        el.style.scrollBehavior = "auto";
+        var t0 = null;
+        var step = function (now) {
+          if (t0 === null) t0 = now;
+          var p = Math.min(1, (now - t0) / dur);
+          el.scrollLeft = from + dist * ease(p);
+          if (p < 1) el._abAnim = raf(step);
+          else { el._abAnim = null; el.scrollLeft = left; el.style.scrollSnapType = snap; el.style.scrollBehavior = beh; }
+        };
+        el._abAnim = raf(step);
+      };
+
+      window.abScroll = { toY: scrollToY, toEl: function (el, done) { scrollToY(offsetOf(el), done); }, elTo: scrollElTo, stop: stop };
+
+      /* ---- Todos os links internos (#secao) ---- */
+      document.addEventListener("click", function (e) {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!a) return;
+        var id = a.getAttribute("href").slice(1);
+        if (!id) return;
+        var target = document.getElementById(id);
+        if (!target || target.tagName === "DIALOG") return;
+        e.preventDefault();
+        var isTop = id === "topo" || id === "inicio";
+        scrollToY(isTop ? 0 : offsetOf(target), function () {
+          // Acessibilidade: leva o foco para a seção sem pular a página
+          if (!isTop && !target.contains(document.activeElement)) {
+            if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+            try { target.focus({ preventScroll: true }); } catch (err) {}
+          }
+        });
+        if (history.replaceState) history.replaceState(null, "", isTop ? location.pathname + location.search : "#" + id);
+        if (a.id === "to-top" && window.gtag) window.gtag("event", "back_to_top");
+      });
+
+      /* ---- Botão "voltar ao topo": aparece após rolar e mostra o progresso ---- */
+      try {
+        var btn = document.getElementById("to-top");
+        if (!btn) return;
+        btn.classList.add("is-managed"); // sem script, o botão fica sempre visível
+        var ticking = false;
+        var update = function () {
+          ticking = false;
+          var y = getY();
+          var max = Math.max(root.scrollHeight, document.body.scrollHeight) - window.innerHeight;
+          btn.style.setProperty("--p", max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
+          if (y > window.innerHeight * 0.5) btn.classList.add("is-visible");
+          else btn.classList.remove("is-visible");
+        };
+        var onScroll = function () { if (!ticking) { ticking = true; raf(update); } };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll, { passive: true });
+        window.addEventListener("load", update);
+        update();
+      } catch (err) {
+        // Em último caso, o link #topo continua funcionando sozinho.
+      }
+    })();
+  </script>
+
+  <dialog class="privacy" id="privacidade" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">Política de privacidade</h2>
+    <p>Os dados enviados pelo formulário de contato (nome, e-mail, telefone, empresa, perfil em rede social e mensagem) são usados exclusivamente para responder à sua solicitação e preparar propostas relacionadas a ela.</p>
+    <p>As informações não são vendidas nem compartilhadas com terceiros para fins de marketing. O envio é processado por um serviço de recebimento de formulários que encaminha a mensagem ao e-mail profissional de Andréa Balduino.</p>
+    <p>Este site pode usar o Google Analytics para medir visitas de forma agregada.</p>
+    <p>Você pode pedir a consulta, a correção ou a exclusão dos seus dados a qualquer momento pelo e-mail <a href="mailto:andreabalduino.mkt@gmail.com">andreabalduino.mkt@gmail.com</a>, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
+    <form method="dialog"><button class="btn btn-yellow">Entendi</button></form>
+  </dialog>
+</body>
+</html>
