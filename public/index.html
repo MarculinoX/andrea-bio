@@ -65,6 +65,8 @@
   }
   </script>
 
+  <script src="js/dados.js" defer></script>
+  <script src="js/conteudo.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -72,7 +74,7 @@
   <div class="progress" aria-hidden="true"><span></span></div>
 
   <div class="topbar" id="topo">
-    <p>Agenda aberta para projetos, palestras e parcerias <span aria-hidden="true">✦</span> <a href="#contato">fale comigo</a></p>
+    <p><span data-c="geral.avisoTopo">Agenda aberta para projetos, palestras e parcerias</span> <span aria-hidden="true">✦</span> <a href="#contato">fale comigo</a></p>
   </div>
 
   <header class="site-header">
@@ -121,19 +123,19 @@
       <img class="deco float deco-hero-2" data-parallax="0.2" src="assets/brand/brilho-laranja.png" alt="" aria-hidden="true">
       <div class="container hero-grid">
         <div class="hero-text">
-          <p class="script hero-hi reveal">oi eu sou a</p>
+          <p class="script hero-hi reveal" data-c="inicio.saudacao">oi, eu sou a</p>
           <h1 id="hero-title" class="hero-title">
-            <span class="line reveal">Andréa</span>
-            <span class="line line-2 reveal">Balduino</span>
+            <span class="line reveal" data-c="inicio.nome1">Andréa</span>
+            <span class="line line-2 reveal" data-c="inicio.nome2">Balduino</span>
           </h1>
-          <p class="hero-role reveal">Fundadora da AB Marketing Estratégico <span aria-hidden="true">·</span> Estrategista de Conteúdo e Marketing Digital</p>
-          <p class="hero-lede reveal">Comunicação <span class="ul">estratégica</span>, criatividade e conteúdo para construir marcas com <mark class="hl">identidade.</mark></p>
-          <p class="hero-intro reveal">Transformo cenários, comportamentos e oportunidades em <strong>estratégias e narrativas com intenção</strong>, para que o conteúdo vire posicionamento, e não só volume de posts.</p>
+          <p class="hero-role reveal" data-c="inicio.cargo">Fundadora da AB Marketing Estratégico · Estrategista de Conteúdo e Marketing Digital</p>
+          <p class="hero-lede reveal" data-c="inicio.titulo">Comunicação <span class="ul">estratégica</span>, criatividade e conteúdo para construir marcas com <mark class="hl">identidade.</mark></p>
+          <p class="hero-intro reveal" data-c="inicio.texto">Transformo cenários, comportamentos e oportunidades em <strong>estratégias e narrativas com intenção</strong>, para que o conteúdo vire posicionamento, e não só volume de posts.</p>
           <div class="hero-actions reveal">
             <a href="#servicos" class="btn btn-yellow">Conhecer os serviços <span class="arrow" aria-hidden="true">→</span></a>
             <a href="#sobre" class="btn btn-ghost">Minha trajetória</a>
           </div>
-          <p class="script hero-note reveal">interpretar antes de executar</p>
+          <p class="script hero-note reveal" data-c="inicio.nota">interpretar antes de executar</p>
         </div>
 
         <div class="hero-visual reveal" data-tilt-scene>
@@ -141,11 +143,11 @@
           <div class="hero-ring" aria-hidden="true"></div>
           <figure class="hero-photo">
             <!-- PROVISÓRIA (recorte da apresentação da identidade). Substituir pela foto profissional. -->
-            <img src="assets/img/andrea-provisoria.webp" alt="Andréa Balduino sorrindo, segurando um tablet" width="680" height="520" fetchpriority="high">
+            <img data-img="inicio.foto" data-alt="inicio.fotoAlt" src="assets/img/andrea-provisoria.webp" alt="Andréa Balduino sorrindo, segurando um tablet" width="680" height="520" fetchpriority="high">
           </figure>
-          <span class="chip-float cf-1"><img src="assets/brand/coracao-p.png" alt="" width="18" height="18"> estratégia</span>
-          <span class="chip-float cf-2"><img src="assets/brand/play.png" alt="" width="18" height="18"> conteúdo</span>
-          <span class="chip-float cf-3"><img src="assets/brand/brilho-laranja.png" alt="" width="16" height="16"> posicionamento</span>
+          <span class="chip-float cf-1"><img src="assets/brand/coracao-p.png" alt="" width="18" height="18"> <span data-c="inicio.chip1">estratégia</span></span>
+          <span class="chip-float cf-2"><img src="assets/brand/play.png" alt="" width="18" height="18"> <span data-c="inicio.chip2">conteúdo</span></span>
+          <span class="chip-float cf-3"><img src="assets/brand/brilho-laranja.png" alt="" width="16" height="16"> <span data-c="inicio.chip3">posicionamento</span></span>
           <img class="sticker wobble st-hero-ab" src="assets/brand/estrela-ab.png" alt="" aria-hidden="true">
           <img class="sticker float st-hero-balao" src="assets/brand/balao.png" alt="" aria-hidden="true">
         </div>
@@ -167,17 +169,17 @@
     <section class="section forwho" aria-labelledby="forwho-title">
       <div class="container forwho-grid">
         <div class="forwho-head">
-          <p class="script reveal">pra quem</p>
-          <h2 id="forwho-title" class="h2 split">Meu trabalho faz sentido <mark class="hl">pra você que:</mark></h2>
+          <p class="script reveal" data-c="praQuem.rotulo">pra quem</p>
+          <h2 id="forwho-title" class="h2 split" data-c="praQuem.titulo">Meu trabalho faz sentido <mark class="hl">pra você que:</mark></h2>
           <img class="forwho-stamp spin" src="assets/brand/selo-branco.png" alt="" aria-hidden="true">
         </div>
         <ol class="checklist">
-          <li class="reveal">posta com frequência, mas sente que a marca <strong>não é lembrada</strong>;</li>
-          <li class="reveal">quer que o conteúdo traduza o <strong>posicionamento</strong>, e não só preencha o calendário;</li>
-          <li class="reveal">precisa de <strong>estratégia antes da execução</strong>: entender público, cenário e oportunidade;</li>
-          <li class="reveal">quer vender com narrativa, <strong>sem parecer "mais um"</strong> no feed;</li>
-          <li class="reveal">organiza um evento e procura alguém que fale de marketing com <strong>repertório e prática</strong>;</li>
-          <li class="reveal">é uma marca em busca de <strong>conteúdo com voz própria</strong> para campanhas e parcerias.</li>
+          <li class="reveal">Posta com frequência, mas sente que a marca <strong>não é lembrada</strong>;</li>
+          <li class="reveal">Quer que o conteúdo traduza o <strong>posicionamento</strong>, e não só preencha o calendário;</li>
+          <li class="reveal">Precisa de <strong>estratégia antes da execução</strong>: entender público, cenário e oportunidade;</li>
+          <li class="reveal">Quer vender com narrativa, <strong>sem parecer "mais um"</strong> no feed;</li>
+          <li class="reveal">Organiza um evento e procura alguém que fale de marketing com <strong>repertório e prática</strong>;</li>
+          <li class="reveal">É uma marca em busca de <strong>conteúdo com voz própria</strong> para campanhas e parcerias.</li>
         </ol>
       </div>
     </section>
@@ -189,7 +191,7 @@
           <!-- PENDENTE: trocar placeholders por fotos (bastidores, palestras, trabalho) -->
           <figure class="polaroid p1">
             <img src="assets/img/andrea-polaroid.webp" alt="Retrato de Andréa Balduino" width="340" height="420" loading="lazy">
-            <figcaption class="script">eu mesma</figcaption>
+            <figcaption class="script">eu, prazer!</figcaption>
           </figure>
           <figure class="polaroid p2"><div class="ph ph-orange"><img src="assets/brand/ab-branco.png" alt="" width="250" height="138"></div><figcaption class="script">bastidores</figcaption></figure>
           <figure class="polaroid p3"><div class="ph ph-lilac"><img src="assets/brand/play.png" alt="" width="102" height="101"></div><figcaption class="script">no palco</figcaption></figure>
@@ -198,11 +200,11 @@
         </div>
 
         <div class="about-text">
-          <p class="script reveal">sobre mim</p>
-          <h2 id="sobre-title" class="h2 split">Da análise <em>à narrativa</em></h2>
-          <p class="about-lead reveal">Sou Andréa Balduino, profissional de comunicação e marketing digital, com atuação em análise de mídias sociais, estratégia de conteúdo, criatividade e construção de comunidades digitais.</p>
-          <p class="reveal">Minha experiência com comunicação institucional fortalece a minha visão sobre reputação, relacionamento e análise de performance. Como fundadora da <strong>AB Marketing Estratégico</strong>, levo essa visão para marcas, empreendedores e projetos que querem se comunicar com mais clareza e propósito.</p>
-          <p class="reveal">Meu trabalho começa antes da publicação: envolve entender cenários, interpretar comportamentos, identificar oportunidades e transformar tudo isso em estratégias e narrativas com intenção.</p>
+          <p class="script reveal" data-c="sobre.rotulo">sobre mim</p>
+          <h2 id="sobre-title" class="h2 split" data-c="sobre.titulo">Da análise <em>à narrativa</em></h2>
+          <p class="about-lead reveal" data-c="sobre.destaque">Sou Andréa Balduino, profissional de comunicação e marketing digital, com atuação em análise de mídias sociais, estratégia de conteúdo, criatividade e construção de comunidades digitais.</p>
+          <p class="about-p reveal">Minha experiência com comunicação institucional fortalece a minha visão sobre reputação, relacionamento e análise de performance. Como fundadora da <strong>AB Marketing Estratégico</strong>, levo essa visão para marcas, empreendedores e projetos que querem se comunicar com mais clareza e propósito.</p>
+          <p class="about-p reveal">Meu trabalho começa antes da publicação: envolve entender cenários, interpretar comportamentos, identificar oportunidades e transformar tudo isso em estratégias e narrativas com intenção.</p>
         </div>
       </div>
 
@@ -246,9 +248,9 @@
 
         <div class="manifesto reveal">
           <img class="sticker spin st-man" src="assets/brand/flor.png" alt="" aria-hidden="true">
-          <p class="manifesto-label"><span class="pill pill-pink">no que eu acredito</span></p>
-          <p class="manifesto-text">Comunicação digital não deve ser apenas sobre aparecer, mas sobre construir identidade, gerar reconhecimento e criar conexões.</p>
-          <p class="manifesto-big">Acredito na <span class="hl hl-pink">criatividade com ponto de vista</span>, sustentada por <span class="ul ul-yellow">análise.</span></p>
+          <p class="manifesto-label"><span class="pill pill-pink" data-c="sobre.manifestoRotulo">no que eu acredito</span></p>
+          <p class="manifesto-text" data-c="sobre.manifestoTexto">Comunicação digital não deve ser apenas sobre aparecer, mas sobre construir identidade, gerar reconhecimento e criar conexões.</p>
+          <p class="manifesto-big" data-c="sobre.manifestoFrase">Acredito na <mark class="hl">criatividade com ponto de vista</mark>, sustentada por <span class="ul">análise.</span></p>
           <div class="manifesto-actions">
             <a href="#contato" class="btn btn-yellow" data-interest="Projetos e consultorias" data-origin="Sobre mim">Vamos trabalhar juntos? <span class="arrow" aria-hidden="true">→</span></a>
             <span class="script">criatividade com ponto de vista</span>
@@ -264,9 +266,9 @@
       <img class="sticker wobble st-sv2" data-parallax="0.1" src="assets/brand/brilho-lilas.png" alt="" aria-hidden="true">
       <div class="container">
         <header class="center-head">
-          <p class="script reveal">como posso ajudar</p>
-          <h2 id="servicos-title" class="h2 split">Serviços</h2>
-          <p class="lede reveal">Soluções que começam na estratégia e chegam à execução, <mark class="hl">sem reduzir a comunicação a uma agenda de postagens.</mark></p>
+          <p class="script reveal" data-c="servicos.rotulo">como posso ajudar</p>
+          <h2 id="servicos-title" class="h2 split" data-c="servicos.titulo">Serviços</h2>
+          <p class="lede reveal" data-c="servicos.texto">Soluções que começam na estratégia e chegam à execução, <mark class="hl">sem reduzir a comunicação a uma agenda de postagens.</mark></p>
         </header>
 
         <div class="cards">
@@ -325,9 +327,9 @@
       <img class="sticker float st-talk" data-parallax="-0.1" src="assets/brand/estrela-ab.png" alt="" aria-hidden="true">
       <div class="container talks-grid">
         <div>
-          <p class="script reveal">vamos subir no palco</p>
-          <h2 id="palestras-title" class="h2 split">Palestras, minicursos <em>e oficinas</em></h2>
-          <p class="lede reveal">Conhecimento compartilhado com a mesma lógica do trabalho: repertório, método e aplicação prática. Para eventos, instituições de ensino, empresas e comunidades.</p>
+          <p class="script reveal" data-c="palestras.rotulo">vamos subir no palco</p>
+          <h2 id="palestras-title" class="h2 split" data-c="palestras.titulo">Palestras, minicursos <em>e oficinas</em></h2>
+          <p class="lede reveal" data-c="palestras.texto">Conhecimento compartilhado com a mesma lógica do trabalho: repertório, método e aplicação prática. Para eventos, instituições de ensino, empresas e comunidades.</p>
 
           <h3 class="mini-title reveal">Temas</h3>
           <ul class="stickers-list">
@@ -351,7 +353,7 @@
             <li>Painéis e mesas-redondas</li>
             <li>Mediação e participação em eventos</li>
           </ol>
-          <p class="ticket-note">Cada encontro é adaptado ao público, à duração e ao objetivo do evento. Conte o formato, a data e o perfil dos participantes, e eu preparo uma proposta.</p>
+          <p class="ticket-note" data-c="palestras.nota">Cada encontro é adaptado ao público, à duração e ao objetivo do evento. Conte o formato, a data e o perfil dos participantes, e eu preparo uma proposta.</p>
           <a href="#contato" class="btn btn-ink" data-interest="Palestras" data-origin="Palestras, minicursos e oficinas">Quero convidar Andréa <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -365,11 +367,11 @@
           <img class="sticker wobble st-p2" src="assets/brand/like.png" alt="" aria-hidden="true">
           <div class="partners-grid">
             <div>
-              <p class="script">marcas e parcerias</p>
-              <h2 id="parcerias-title" class="h2">Publicidade <em>e parcerias</em></h2>
-              <p class="lede">Marcas não precisam só de alcance: precisam de uma <mark class="hl hl-cream">história bem contada.</mark> Desenvolvo narrativas e conteúdos estratégicos que traduzem o que a sua marca é, com a voz de quem entende comunicação por dentro.</p>
-              <a class="btn btn-ink" href="mailto:andreabalduino.mkt@gmail.com?subject=Proposta%20de%20publicidade%20e%20parceria%20%E2%80%94%20Andr%C3%A9a%20Balduino">Vamos conversar sobre uma parceria <span class="arrow" aria-hidden="true">→</span></a>
-              <p class="partners-mail">ou escreva para <a href="mailto:andreabalduino.mkt@gmail.com?subject=Proposta%20de%20publicidade%20e%20parceria%20%E2%80%94%20Andr%C3%A9a%20Balduino">andreabalduino.mkt@gmail.com</a></p>
+              <p class="script" data-c="parcerias.rotulo">marcas e parcerias</p>
+              <h2 id="parcerias-title" class="h2" data-c="parcerias.titulo">Publicidade <em>e parcerias</em></h2>
+              <p class="lede" data-c="parcerias.texto">Marcas não precisam só de alcance: precisam de uma <mark class="hl hl-cream">história bem contada.</mark> Desenvolvo narrativas e conteúdos estratégicos que traduzem o que a sua marca é, com a voz de quem entende comunicação por dentro.</p>
+              <a class="btn btn-ink" data-mail="parceria" href="mailto:andreabalduino.mkt@gmail.com?subject=Proposta%20de%20publicidade%20e%20parceria%20%E2%80%94%20Andr%C3%A9a%20Balduino">Vamos conversar sobre uma parceria <span class="arrow" aria-hidden="true">→</span></a>
+              <p class="partners-mail">ou escreva para <a data-mail="parceria" data-mail-texto href="mailto:andreabalduino.mkt@gmail.com?subject=Proposta%20de%20publicidade%20e%20parceria%20%E2%80%94%20Andr%C3%A9a%20Balduino">andreabalduino.mkt@gmail.com</a></p>
             </div>
             <div>
               <p class="dotted-label">formatos</p>
@@ -391,8 +393,8 @@
     <section class="section portfolio" id="portfolio" aria-labelledby="portfolio-title">
       <div class="container">
         <header class="center-head">
-          <p class="script reveal">trabalhos com assinatura</p>
-          <h2 id="portfolio-title" class="h2 split">Portfólio <em>e experiências</em></h2>
+          <p class="script reveal" data-c="portfolio.rotulo">trabalhos com assinatura</p>
+          <h2 id="portfolio-title" class="h2 split" data-c="portfolio.titulo">Portfólio <em>e experiências</em></h2>
         </header>
 
         <div class="carousel reveal">
@@ -526,9 +528,9 @@
       <div class="blobs blobs-contact" aria-hidden="true"><span class="b1"></span><span class="b2"></span></div>
       <div class="container">
         <header class="center-head">
-          <p class="script reveal">bora conversar</p>
-          <h2 id="contato-title" class="h2 split">Vamos <em>conversar?</em></h2>
-          <p class="lede reveal">Toda boa estratégia começa com uma boa conversa. Conte um pouco sobre o seu projeto, evento ou ideia, e eu retorno com os próximos passos.</p>
+          <p class="script reveal" data-c="contato.rotulo">bora conversar</p>
+          <h2 id="contato-title" class="h2 split" data-c="contato.titulo">Vamos <em>conversar?</em></h2>
+          <p class="lede reveal" data-c="contato.texto">Toda boa estratégia começa com uma boa conversa. Conte um pouco sobre o seu projeto, evento ou ideia, e eu retorno com os próximos passos.</p>
         </header>
 
         <div class="contact-panel reveal">
@@ -545,7 +547,7 @@
             <ul class="channels">
               <li>
                 <span class="ch-label">E-mail</span>
-                <a href="mailto:andreabalduino.mkt@gmail.com">andreabalduino.mkt@gmail.com</a>
+                <a data-mail data-mail-texto href="mailto:andreabalduino.mkt@gmail.com">andreabalduino.mkt@gmail.com</a>
               </li>
               <li id="whatsapp-item" hidden>
                 <span class="ch-label">WhatsApp</span>
@@ -558,87 +560,188 @@
             </ul>
           </aside>
 
+          <!-- Formulário em 2 etapas. Os campos da etapa 2 mudam conforme o interesse.
+               As opções de investimento, prazo e "como conheceu" vêm do painel (Formulário). -->
           <form class="contact-form" id="contact-form" novalidate>
             <input type="hidden" name="origem" id="f-origem" value="Contato (direto)">
-
             <div class="hp" aria-hidden="true">
               <label for="f-website">Não preencha este campo</label>
               <input type="text" id="f-website" name="_honey" tabindex="-1" autocomplete="off">
             </div>
 
-            <div class="field-row">
-              <div class="field">
-                <label for="f-nome">Nome completo <span class="req" aria-hidden="true">*</span></label>
-                <input id="f-nome" name="nome" type="text" autocomplete="name" required minlength="3">
-                <p class="error" id="e-nome" role="alert"></p>
-              </div>
-              <div class="field">
-                <label for="f-email">E-mail <span class="req" aria-hidden="true">*</span></label>
-                <input id="f-email" name="email" type="email" autocomplete="email" required>
-                <p class="error" id="e-email" role="alert"></p>
-              </div>
+            <div class="form-progress" aria-hidden="true">
+              <span class="fp-step is-on" data-fp="1">1</span><span class="fp-line"><i></i></span><span class="fp-step" data-fp="2">2</span>
             </div>
 
-            <div class="field-row field-row-3">
-              <div class="field">
-                <label for="f-telefone">WhatsApp <span class="opt">(opcional)</span></label>
-                <input id="f-telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000">
-              </div>
-              <div class="field">
-                <label for="f-empresa">Empresa <span class="opt">(opcional)</span></label>
-                <input id="f-empresa" name="empresa" type="text" autocomplete="organization">
-              </div>
-              <div class="field">
-                <label for="f-instagram">Seu @ <span class="opt">(opcional)</span></label>
-                <input id="f-instagram" name="instagram" type="text" placeholder="@suamarca">
-              </div>
-            </div>
+            <!-- ===== ETAPA 1: sobre você ===== -->
+            <fieldset class="form-step is-active" data-step="1">
+              <legend class="step-title"><span class="step-n">Etapa 1 de 2</span> Sobre você</legend>
 
-            <fieldset class="field">
-              <legend>Tipo de interesse <span class="req" aria-hidden="true">*</span></legend>
-              <div class="chips" id="interest-group">
-                <label class="chip"><input type="radio" name="interesse" value="Contratação de serviços" required><span>Contratação de serviços</span></label>
-                <label class="chip"><input type="radio" name="interesse" value="Palestras"><span>Palestras</span></label>
-                <label class="chip"><input type="radio" name="interesse" value="Minicursos e oficinas"><span>Minicursos e oficinas</span></label>
-                <label class="chip"><input type="radio" name="interesse" value="Projetos e consultorias"><span>Projetos e consultorias</span></label>
-                <label class="chip"><input type="radio" name="interesse" value="Outros assuntos"><span>Outros assuntos</span></label>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f-nome">Como posso te chamar? <span class="req" aria-hidden="true">*</span></label>
+                  <input id="f-nome" name="nome" data-label="Nome" type="text" autocomplete="name" required minlength="2">
+                </div>
+                <div class="field">
+                  <label for="f-email">Seu melhor e-mail <span class="req" aria-hidden="true">*</span></label>
+                  <input id="f-email" name="email" data-label="E-mail" type="email" autocomplete="email" required>
+                </div>
               </div>
-              <p class="error" id="e-interesse" role="alert"></p>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="f-telefone">Seu melhor número para contato <span class="req" aria-hidden="true">*</span></label>
+                  <input id="f-telefone" name="telefone" data-label="WhatsApp / telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" required minlength="8">
+                </div>
+                <div class="field">
+                  <label for="f-instagram">Me conta seu @ <span class="opt">(opcional)</span></label>
+                  <input id="f-instagram" name="instagram" data-label="@ (Instagram)" type="text" placeholder="@suamarca">
+                </div>
+              </div>
+
+              <fieldset class="field">
+                <legend>O que você procura? <span class="req" aria-hidden="true">*</span></legend>
+                <div class="chips" id="interest-group" data-required data-label="Interesse">
+                  <label class="chip"><input type="radio" name="interesse" value="Contratação de serviços"><span>Contratação de serviços</span></label>
+                  <label class="chip"><input type="radio" name="interesse" value="Projetos e consultorias"><span>Projetos e consultorias</span></label>
+                  <label class="chip"><input type="radio" name="interesse" value="Palestras"><span>Palestras</span></label>
+                  <label class="chip"><input type="radio" name="interesse" value="Minicursos e oficinas"><span>Minicursos e oficinas</span></label>
+                  <label class="chip"><input type="radio" name="interesse" value="Outros assuntos"><span>Outros assuntos</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="field">
+                <legend>Por onde conheceu meu trabalho? <span class="opt">(pode marcar mais de um)</span></legend>
+                <div class="chips chips-sm" data-opcoes="formulario.comoConheceu" data-name="conheceu" data-tipo="checkbox" data-label="Como conheceu"></div>
+              </fieldset>
+
+              <button type="button" class="btn btn-yellow btn-submit" data-next>Próximo <span class="arrow" aria-hidden="true">→</span></button>
             </fieldset>
 
-            <div class="field-row field-row-msg">
-              <div class="field">
-                <label for="f-mensagem">Conte sobre a sua necessidade <span class="req" aria-hidden="true">*</span></label>
-                <textarea id="f-mensagem" name="mensagem" rows="4" required minlength="10" placeholder="Objetivo, prazo, formato do evento, público…"></textarea>
-                <p class="error" id="e-mensagem" role="alert"></p>
-              </div>
-              <div class="field">
-                <label for="f-conheceu">Como me conheceu? <span class="opt">(opcional)</span></label>
-                <select id="f-conheceu" name="conheceu">
-                  <option value="">Selecione</option>
-                  <option>Instagram</option>
-                  <option>TikTok</option>
-                  <option>YouTube</option>
-                  <option>Spotify</option>
-                  <option>Indicação</option>
-                  <option>Evento ou palestra</option>
-                  <option>Google</option>
-                  <option>Outro</option>
-                </select>
-              </div>
-            </div>
+            <!-- ===== ETAPA 2 ===== -->
+            <fieldset class="form-step" data-step="2" hidden>
+              <legend class="step-title"><span class="step-n">Etapa 2 de 2</span> <span data-step2-title>Sobre o projeto</span></legend>
 
-            <div class="field consent">
-              <label class="check">
-                <input type="checkbox" id="f-lgpd" name="consentimento_lgpd" value="sim" required>
-                <span>Autorizo o uso dos meus dados para que Andréa Balduino entre em contato sobre esta solicitação. Os dados não serão compartilhados com terceiros nem usados para outros fins, conforme a LGPD (Lei 13.709/2018). <a href="#privacidade" class="privacy-open">Saiba mais</a>.</span>
-              </label>
-              <p class="error" id="e-lgpd" role="alert"></p>
-            </div>
+              <!-- Ramo: serviços e projetos -->
+              <div class="branch" data-branch="projeto" hidden>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="f-empresa">Qual o nome da sua empresa ou marca? <span class="req" aria-hidden="true">*</span></label>
+                    <input id="f-empresa" name="empresa" data-label="Empresa / marca" type="text" autocomplete="organization" required>
+                  </div>
+                  <div class="field">
+                    <label for="f-nicho">Em qual nicho você atua? <span class="req" aria-hidden="true">*</span></label>
+                    <input id="f-nicho" name="nicho" data-label="Nicho" type="text" required>
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="f-produtos">Produtos ou serviços que você oferece <span class="req" aria-hidden="true">*</span></label>
+                    <textarea id="f-produtos" name="produtos" data-label="Produtos / serviços oferecidos" rows="2" required></textarea>
+                  </div>
+                  <div class="field">
+                    <label for="f-proposito">O propósito da empresa <span class="opt">(opcional)</span></label>
+                    <textarea id="f-proposito" name="proposito" data-label="Propósito da empresa" rows="2"></textarea>
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="f-objetivos">Seus objetivos, necessidades e expectativas <span class="req" aria-hidden="true">*</span></label>
+                    <textarea id="f-objetivos" name="objetivos" data-label="Objetivos, necessidades e expectativas" rows="2" required></textarea>
+                  </div>
+                  <div class="field">
+                    <label for="f-dor">A principal dor do seu público e como você ajuda <span class="req" aria-hidden="true">*</span></label>
+                    <textarea id="f-dor" name="dor" data-label="Dor do público e solução" rows="2" required></textarea>
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="f-ticket">Qual o ticket médio da sua empresa? <span class="req" aria-hidden="true">*</span></label>
+                    <input id="f-ticket" name="ticket" data-label="Ticket médio" type="text" placeholder="Ex.: R$ 150 por venda" required>
+                  </div>
+                  <div class="field">
+                    <label for="f-inicio">Quando gostaria de começar?</label>
+                    <select id="f-inicio" name="inicio" data-label="Quando quer começar" data-opcoes="formulario.inicio"></select>
+                  </div>
+                </div>
+                <fieldset class="field">
+                  <legend>Quais serviços te interessam? <span class="opt">(opcional)</span></legend>
+                  <div class="chips chips-sm" data-opcoes="servicos.itens" data-name="servicos" data-tipo="checkbox" data-label="Serviços de interesse"></div>
+                </fieldset>
+                <fieldset class="field">
+                  <legend>Quanto você pretende investir? <span class="req" aria-hidden="true">*</span></legend>
+                  <div class="chips chips-sm" data-opcoes="formulario.investimentoProjeto" data-name="investimento" data-tipo="radio" data-required data-label="Investimento disponível"></div>
+                </fieldset>
+              </div>
 
-            <button type="submit" class="btn btn-yellow btn-submit">
-              <span class="btn-label">Enviar mensagem</span> <span class="arrow" aria-hidden="true">→</span>
-            </button>
+              <!-- Ramo: palestras, minicursos e oficinas -->
+              <div class="branch" data-branch="evento" hidden>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="f-evento">Nome do evento ou instituição <span class="req" aria-hidden="true">*</span></label>
+                    <input id="f-evento" name="evento" data-label="Evento / instituição" type="text" required>
+                  </div>
+                  <div class="field">
+                    <label for="f-formato">Formato <span class="req" aria-hidden="true">*</span></label>
+                    <select id="f-formato" name="formato" data-label="Formato" data-opcoes="palestras.formatos" required></select>
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="f-tema">Tema de interesse</label>
+                    <select id="f-tema" name="tema" data-label="Tema" data-opcoes="palestras.temas" data-extra="Outro / a definir"></select>
+                  </div>
+                  <div class="field">
+                    <label for="f-data">Data prevista e cidade <span class="req" aria-hidden="true">*</span></label>
+                    <input id="f-data" name="data_evento" data-label="Data e cidade" type="text" placeholder="Ex.: 15/03, Juazeiro do Norte" required>
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="f-publico">Público e número de participantes <span class="req" aria-hidden="true">*</span></label>
+                    <input id="f-publico" name="publico" data-label="Público e participantes" type="text" placeholder="Ex.: estudantes, cerca de 80 pessoas" required>
+                  </div>
+                  <fieldset class="field">
+                    <legend>Modalidade <span class="req" aria-hidden="true">*</span></legend>
+                    <div class="chips chips-sm" data-required data-label="Modalidade">
+                      <label class="chip"><input type="radio" name="modalidade" value="Presencial"><span>Presencial</span></label>
+                      <label class="chip"><input type="radio" name="modalidade" value="Online"><span>Online</span></label>
+                      <label class="chip"><input type="radio" name="modalidade" value="Híbrido"><span>Híbrido</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+                <fieldset class="field">
+                  <legend>Qual o investimento disponível para a participação? <span class="req" aria-hidden="true">*</span></legend>
+                  <div class="chips chips-sm" data-opcoes="formulario.investimentoEvento" data-name="investimento_evento" data-tipo="radio" data-required data-label="Investimento disponível"></div>
+                </fieldset>
+                <div class="field">
+                  <label for="f-detalhes">Quer contar mais algum detalhe? <span class="opt">(opcional)</span></label>
+                  <textarea id="f-detalhes" name="detalhes" data-label="Detalhes do evento" rows="2"></textarea>
+                </div>
+              </div>
+
+              <!-- Ramo: outros assuntos -->
+              <div class="branch" data-branch="outro" hidden>
+                <div class="field">
+                  <label for="f-mensagem">Como posso te ajudar? <span class="req" aria-hidden="true">*</span></label>
+                  <textarea id="f-mensagem" name="mensagem" data-label="Mensagem" rows="4" required minlength="10"></textarea>
+                </div>
+              </div>
+
+              <div class="field consent">
+                <label class="check">
+                  <input type="checkbox" id="f-lgpd" name="consentimento_lgpd" value="sim" required>
+                  <span>Autorizo o uso dos meus dados para que Andréa Balduino entre em contato sobre esta solicitação. Os dados não serão compartilhados com terceiros nem usados para outros fins, conforme a LGPD (Lei 13.709/2018). <a href="#privacidade" class="privacy-open">Saiba mais</a>.</span>
+                </label>
+              </div>
+
+              <div class="step-actions">
+                <button type="button" class="btn btn-ghost" data-back><span aria-hidden="true">←</span> Voltar</button>
+                <button type="submit" class="btn btn-yellow btn-submit">
+                  <span class="btn-label">Enviar</span> <span class="arrow" aria-hidden="true">→</span>
+                </button>
+              </div>
+            </fieldset>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -801,7 +904,7 @@
   <dialog class="privacy" id="privacidade" aria-labelledby="privacy-title">
     <h2 id="privacy-title">Política de privacidade</h2>
     <p>Os dados enviados pelo formulário de contato (nome, e-mail, telefone, empresa, perfil em rede social e mensagem) são usados exclusivamente para responder à sua solicitação e preparar propostas relacionadas a ela.</p>
-    <p>As informações não são vendidas nem compartilhadas com terceiros para fins de marketing. O envio é processado por um serviço de recebimento de formulários que encaminha a mensagem ao e-mail profissional de Andréa Balduino.</p>
+    <p>As informações não são vendidas nem compartilhadas com terceiros para fins de marketing. Elas ficam guardadas na área restrita do site, acessível somente por Andréa Balduino. Quando uma mensagem chega, ela recebe um aviso no celular contendo apenas o seu nome e o assunto do contato.</p>
     <p>Este site pode usar o Google Analytics para medir visitas de forma agregada.</p>
     <p>Você pode pedir a consulta, a correção ou a exclusão dos seus dados a qualquer momento pelo e-mail <a href="mailto:andreabalduino.mkt@gmail.com">andreabalduino.mkt@gmail.com</a>, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
     <form method="dialog"><button class="btn btn-yellow">Entendi</button></form>

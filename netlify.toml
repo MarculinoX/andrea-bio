@@ -1,6 +1,18 @@
-# Site estático: não há build. O Netlify publica a pasta "public".
+# O Netlify publica a pasta "public" e a API do painel (netlify/functions).
+# Não há comando de build; o Netlify instala o @netlify/blobs do package.json.
 [build]
   publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# O painel não deve aparecer no Google
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
 
 # Segurança básica
 [[headers]]

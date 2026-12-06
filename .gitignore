@@ -1,0 +1,7 @@
+# Arquivos-fonte da identidade visual: NÃO publicar
+# (PDF de 67 MB e fontes originais com licença própria)
+id_visual/
+# Dados da prévia local (ver-site-local.bat)
+.local/
+.netlify/
+node_modules/

@@ -1,25 +1,12 @@
 /* =========================================================
    Andréa Balduino — Landing page
-   CONFIG: preencha os itens pendentes aqui.
+   Textos, imagens, WhatsApp e redes são editados no painel (/admin).
+   Aqui ficam só configurações técnicas.
    ========================================================= */
 const CONFIG = {
-  // Recebimento do formulário. Padrão: FormSubmit (gratuito, sem backend).
-  // No 1º envio, chega um e-mail de ativação em andreabalduino.mkt@gmail.com:
-  // clique em "Activate" e os próximos envios passam a chegar normalmente.
-  formEndpoint: "https://formsubmit.co/ajax/andreabalduino.mkt@gmail.com",
-
-  // PENDENTE: número com DDI + DDD, só dígitos. Ex.: "5588999999999".
-  // Enquanto vazio, o botão de WhatsApp fica oculto.
-  whatsapp: "",
-  whatsappMessage: "Olá, Andréa! Vim pelo seu site e gostaria de conversar.",
-
-  // PENDENTE: links das redes. Itens com url vazia não aparecem.
-  social: [
-    { label: "Instagram", url: "" },
-    { label: "LinkedIn", url: "" },
-    { label: "TikTok", url: "" },
-    { label: "YouTube", url: "" },
-  ],
+  // As respostas do formulário são recebidas SOMENTE no painel (aba Contatos).
+  // O aviso no celular (WhatsApp/Telegram) é enviado pelo servidor; ver netlify/nucleo.mjs.
+  apiContato: "/api/contato",
 
   // PENDENTE: ID do Google Analytics 4 (ex.: "G-XXXXXXXXXX"). Vazio = desativado.
   gaId: "",
@@ -35,6 +22,7 @@ document.documentElement.classList.remove("no-js");
 // A pessoa pode desligá-las no botão ao lado do tema (html[data-motion="off"]).
 const motionOff = () => document.documentElement.getAttribute("data-motion") === "off";
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+const conteudo = () => window.AB_CONTEUDO || window.AB_PADRAO || {};
 
 /* ---------- Google Analytics (carrega só se houver ID) ---------- */
 if (CONFIG.gaId) {
@@ -49,17 +37,26 @@ if (CONFIG.gaId) {
 }
 const track = (name, params = {}) => { if (window.gtag) window.gtag("event", name, params); };
 
-document.addEventListener("DOMContentLoaded", () => {
-  // Cada recurso roda isolado: se um falhar, os outros continuam funcionando.
-  // (O botão "voltar ao topo" tem script próprio no index.html.)
-  [
-    () => { document.getElementById("year").textContent = new Date().getFullYear(); },
-    initTheme, initMotionToggle, initHeader, initSplitTitles, initReveal, initTapes, initLoops,
-    initScrollEffects, initClickBurst, initTilt, initCarousel,
-    initContactChannels, initCtas, initPrivacy, initForm,
-  ].forEach((fn) => {
+document.addEventListener("DOMContentLoaded", async () => {
+  const rodar = (fns) => fns.forEach((fn) => {
     try { fn(); } catch (err) { console.error(`[site] falha em ${fn.name || "init"}:`, err); }
   });
+  // Botões do topo respondem na hora, antes de o conteúdo do painel chegar.
+  rodar([() => { document.getElementById("year").textContent = new Date().getFullYear(); }, initTheme, initMotionToggle, initHeader]);
+
+  // Conteúdo salvo no painel (/admin). Sem servidor, o HTML padrão continua valendo.
+  try {
+    const C = window.abConteudo && (await window.abConteudo.carregar());
+    if (C) window.abConteudo.aplicar(C);
+  } catch (err) { console.error("[site] falha ao aplicar conteúdo:", err); }
+
+  // Cada recurso roda isolado: se um falhar, os outros continuam funcionando.
+  // (O botão "voltar ao topo" tem script próprio no index.html.)
+  rodar([
+    initSplitTitles, initReveal, initTapes, initLoops,
+    initScrollEffects, initClickBurst, initTilt, initCarousel,
+    initContactChannels, initCtas, initPrivacy, initForm,
+  ]);
 });
 
 /* ---------- Header + menu ---------- */
@@ -357,18 +354,22 @@ function initCarousel() {
 
 /* ---------- Canais de contato ---------- */
 function initContactChannels() {
-  if (CONFIG.whatsapp) {
+  const g = conteudo().geral || {};
+  let numero = String(g.whatsapp || "").replace(/\D/g, "");
+  if (numero.length === 10 || numero.length === 11) numero = "55" + numero; // só DDD + número: adiciona o 55 do Brasil
+  if (numero.length >= 12) {
     const wa = document.getElementById("whatsapp-link");
-    wa.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG.whatsappMessage)}`;
+    wa.href = `https://wa.me/${numero}?text=${encodeURIComponent(g.whatsappMsg || "")}`;
     wa.addEventListener("click", () => track("contact_whatsapp"));
     document.getElementById("whatsapp-item").hidden = false;
   }
   const socialWrap = document.getElementById("social-links");
-  const socials = CONFIG.social.filter((s) => s.url);
-  if (socials.length) {
-    socials.forEach(({ label, url }) => {
+  const redes = [["Instagram", g.instagram], ["LinkedIn", g.linkedin], ["TikTok", g.tiktok], ["YouTube", g.youtube]]
+    .filter(([, url]) => /^https:\/\//.test(String(url || "").trim()));
+  if (redes.length) {
+    redes.forEach(([label, url]) => {
       const a = document.createElement("a");
-      a.href = url; a.textContent = label; a.target = "_blank"; a.rel = "noopener";
+      a.href = url.trim(); a.textContent = label; a.target = "_blank"; a.rel = "noopener";
       socialWrap.appendChild(a);
     });
   } else {
@@ -382,13 +383,17 @@ function initContactChannels() {
 function initCtas() {
   const form = document.getElementById("contact-form");
   const origem = document.getElementById("f-origem");
-  document.querySelectorAll("a[data-origin]").forEach((a) => a.addEventListener("click", () => {
+  // Delegado: funciona também para os cards criados pelo painel.
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[data-origin]");
+    if (!a || !form) return;
     origem.value = a.dataset.origin;
     const radio = form.querySelector(`input[name="interesse"][value="${a.dataset.interest}"]`);
     if (radio) radio.checked = true;
+    form.dispatchEvent(new CustomEvent("ab:etapa1"));
     track("cta_click", { origin: a.dataset.origin });
-    setTimeout(() => document.getElementById("f-nome")?.focus({ preventScroll: true }), 800);
-  }));
+    setTimeout(() => document.getElementById("f-nome")?.focus({ preventScroll: true }), 900);
+  });
 }
 
 /* ---------- Política de privacidade ---------- */
@@ -399,90 +404,173 @@ function initPrivacy() {
   }));
 }
 
-/* ---------- Formulário: validação + envio ---------- */
+/* ---------- Formulário em 2 etapas: validação + envio ----------
+   Etapa 1: dados de contato e interesse.
+   Etapa 2: muda conforme o interesse (projeto, evento ou outro assunto).
+   Envio: salva no painel (/api/contato). O servidor avisa a Andréa no celular. */
 function initForm() {
   const form = document.getElementById("contact-form");
+  if (!form) return;
+  const C = conteudo();
+  const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const md = window.abConteudo ? window.abConteudo.md : esc;
+  const pegar = (caminho) => caminho.split(".").reduce((o, k) => (o == null ? o : o[k]), C);
   const startedAt = Date.now();
   const status = document.getElementById("form-status");
-  const submitBtn = form.querySelector(".btn-submit");
-
-  const setError = (id, msg) => {
-    const el = document.getElementById(`e-${id}`);
-    if (el) el.textContent = msg || "";
-    const field = el && el.closest(".field");
-    if (field) field.classList.toggle("has-error", Boolean(msg));
+  const passos = [...form.querySelectorAll(".form-step")];
+  const RAMOS = {
+    "Contratação de serviços": "projeto", "Projetos e consultorias": "projeto",
+    "Palestras": "evento", "Minicursos e oficinas": "evento", "Outros assuntos": "outro",
   };
+  const TITULOS = { projeto: "Sobre o projeto", evento: "Sobre o evento", outro: "Sua mensagem" };
 
-  const validate = () => {
-    const nome = form.nome.value.trim();
-    const email = form.email.value.trim();
-    const msg = form.mensagem.value.trim();
-    const interesse = form.querySelector('input[name="interesse"]:checked');
-
-    setError("nome", nome.length < 3 ? "Informe seu nome completo." : "");
-    setError("email", !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? "Informe um e-mail válido." : "");
-    setError("interesse", !interesse ? "Selecione o tipo de interesse." : "");
-    setError("mensagem", msg.length < 10 ? "Conte um pouco mais (mínimo de 10 caracteres)." : "");
-    setError("lgpd", !form.consentimento_lgpd.checked ? "É preciso autorizar o uso dos dados para enviarmos sua mensagem." : "");
-
-    const ok = !form.querySelector(".field.has-error");
-    if (!ok) form.querySelector(".field.has-error input, .field.has-error textarea")?.focus();
-    return ok;
-  };
-
-  // Limpa o erro de um campo assim que a pessoa corrige.
-  form.addEventListener("input", (e) => {
-    const field = e.target.closest(".field.has-error");
-    if (!field) return;
-    field.classList.remove("has-error");
-    const err = field.querySelector(".error");
-    if (err) err.textContent = "";
-  });
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    status.textContent = ""; status.className = "form-status";
-    if (!validate()) return;
-
-    // Anti-spam: honeypot preenchido ou envio rápido demais → descarta em silêncio.
-    if (form._honey.value || Date.now() - startedAt < 3000) { showSuccess(); return; }
-
-    const data = Object.fromEntries(new FormData(form).entries());
-    delete data._honey;
-    const payload = {
-      ...data,
-      _subject: `Novo contato pelo site — ${data.interesse} (${data.origem})`,
-      _template: "table",
-      _captcha: "false",
-      _replyto: data.email,
-    };
-
-    submitBtn.disabled = true;
-    submitBtn.querySelector(".btn-label").textContent = "Enviando…";
-    try {
-      const res = await fetch(CONFIG.formEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      track("generate_lead", { interest: data.interesse, origin: data.origem });
-      showSuccess(data.nome);
-    } catch (err) {
-      status.className = "form-status is-err";
-      status.innerHTML = 'Não foi possível enviar agora. Tente novamente ou escreva para <a href="mailto:andreabalduino.mkt@gmail.com">andreabalduino.mkt@gmail.com</a>.';
-      submitBtn.disabled = false;
-      submitBtn.querySelector(".btn-label").textContent = "Enviar mensagem";
+  /* --- opções que vêm do painel (investimento, prazos, serviços, temas...) --- */
+  form.querySelectorAll("[data-opcoes]").forEach((el) => {
+    let ops = pegar(el.dataset.opcoes);
+    if (!Array.isArray(ops)) return;
+    ops = ops.map((o) => (typeof o === "string" ? o : o && o.titulo)).filter(Boolean);
+    if (el.dataset.extra) ops.push(el.dataset.extra);
+    if (el.tagName === "SELECT") {
+      el.innerHTML = `<option value="">Selecione</option>` + ops.map((o) => `<option>${esc(o)}</option>`).join("");
+    } else {
+      el.innerHTML = ops.map((o) => `<label class="chip"><input type="${el.dataset.tipo}" name="${el.dataset.name}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join("");
     }
   });
 
-  function showSuccess(nome = "") {
-    const first = nome.split(" ")[0].replace(/[<>&"]/g, "");
+  /* --- erros por campo --- */
+  const caixa = (el) => el.closest(".field");
+  const setError = (field, msg) => {
+    if (!field) return;
+    let p = field.querySelector(":scope > .error");
+    if (!p) { p = document.createElement("p"); p.className = "error"; p.setAttribute("role", "alert"); field.appendChild(p); }
+    p.textContent = msg || "";
+    field.classList.toggle("has-error", Boolean(msg));
+  };
+  form.addEventListener("input", (e) => { const f = e.target.closest(".field.has-error"); if (f) setError(f, ""); });
+  form.addEventListener("change", (e) => { const f = e.target.closest(".field.has-error"); if (f) setError(f, ""); });
+
+  const visivel = (el) => !el.closest("[hidden]");
+  const validar = (passo) => {
+    let primeiro = null;
+    const marcar = (field, msg) => { setError(field, msg); if (msg && !primeiro) primeiro = field; };
+    passo.querySelectorAll("input[required], textarea[required], select[required]").forEach((el) => {
+      if (!visivel(el) || el.type === "checkbox") return;
+      const v = el.value.trim();
+      let msg = "";
+      if (!v) msg = "Campo obrigatório.";
+      else if (el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = "Informe um e-mail válido.";
+      else if (el.minLength > 0 && v.length < el.minLength) msg = el.tagName === "TEXTAREA" ? `Conte um pouco mais (mínimo de ${el.minLength} caracteres).` : "Confira este campo.";
+      marcar(caixa(el), msg);
+    });
+    passo.querySelectorAll("[data-required]").forEach((grupo) => {
+      if (!visivel(grupo)) return;
+      marcar(caixa(grupo), grupo.querySelector("input:checked") ? "" : "Escolha uma opção.");
+    });
+    const lgpd = passo.querySelector("#f-lgpd");
+    if (lgpd && visivel(lgpd)) marcar(caixa(lgpd), lgpd.checked ? "" : "É preciso autorizar o uso dos dados para enviarmos sua mensagem.");
+    if (primeiro) {
+      (primeiro.querySelector("input:not([type=hidden]), textarea, select") || primeiro).focus({ preventScroll: true });
+      primeiro.scrollIntoView({ block: "center", behavior: motionOff() ? "auto" : "smooth" });
+      return false;
+    }
+    return true;
+  };
+
+  /* --- navegação entre etapas --- */
+  const ramoAtual = () => RAMOS[form.querySelector('input[name="interesse"]:checked')?.value] || "outro";
+  const irPara = (n) => {
+    passos.forEach((p) => {
+      const on = Number(p.dataset.step) === n;
+      p.hidden = !on;
+      p.classList.toggle("is-active", on);
+    });
+    form.querySelectorAll(".fp-step").forEach((b) => b.classList.toggle("is-on", Number(b.dataset.fp) <= n));
+    form.classList.toggle("on-step-2", n === 2);
+    if (n === 2) {
+      const ramo = ramoAtual();
+      form.querySelectorAll(".branch").forEach((b) => { b.hidden = b.dataset.branch !== ramo; });
+      form.querySelector("[data-step2-title]").textContent = TITULOS[ramo];
+    }
+    const alvo = form.getBoundingClientRect().top + scrollY - 110;
+    if (Math.abs(scrollY - alvo) > 200) {
+      if (window.abScroll) window.abScroll.toY(alvo); else scrollTo(0, alvo);
+    }
+    const primeiro = passos[n - 1].querySelector(".branch:not([hidden]) input, .branch:not([hidden]) textarea, input:not([type=hidden])");
+    setTimeout(() => primeiro?.focus({ preventScroll: true }), 50);
+  };
+  form.querySelector("[data-next]").addEventListener("click", () => {
+    if (validar(passos[0])) { irPara(2); track("form_step_2", { interest: form.interesse.value }); }
+  });
+  form.querySelector("[data-back]").addEventListener("click", () => irPara(1));
+  form.addEventListener("ab:etapa1", () => { if (!passos[0].classList.contains("is-active")) irPara(1); });
+  // Enter na etapa 1 avança em vez de enviar
+  passos[0].addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); form.querySelector("[data-next]").click(); }
+  });
+
+  /* --- monta as respostas (rótulo → valor): etapa 1 + o ramo escolhido na etapa 2 --- */
+  const respostas = () => {
+    const out = [];
+    const vistos = new Set();
+    form.querySelectorAll("[data-label]").forEach((el) => {
+      if (el.closest(".branch[hidden]") || vistos.has(el)) return;
+      vistos.add(el);
+      let v = "";
+      if (el.matches("input, textarea, select")) v = el.value.trim();
+      else v = [...el.querySelectorAll("input:checked")].map((i) => i.value).join(", ");
+      if (v) out.push([el.dataset.label, v]);
+    });
+    return out;
+  };
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!passos[1].classList.contains("is-active")) { form.querySelector("[data-next]").click(); return; }
+    status.textContent = ""; status.className = "form-status";
+    if (!validar(passos[1])) return;
+
+    const ramo = ramoAtual();
+    const interesse = form.interesse.value;
+    const origem = form.origem.value;
+    // Anti-spam: honeypot preenchido ou envio rápido demais → descarta em silêncio.
+    if (form._honey.value || Date.now() - startedAt < 3000) { sucesso(ramo, ""); return; }
+
+    const campos = respostas();
+    const lead = { ramo, interesse, origem, campos, site: form._honey.value };
+
+    const btn = passos[1].querySelector(".btn-submit");
+    btn.disabled = true;
+    btn.querySelector(".btn-label").textContent = "Enviando…";
+    let enviado = false;
+    try {
+      const r = await fetch(CONFIG.apiContato, {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(lead),
+      });
+      enviado = r.ok;
+    } catch (err) { enviado = false; } // sem conexão ou site aberto direto do computador (sem servidor)
+    if (enviado) {
+      track("generate_lead", { interest: interesse, origin: origem });
+      sucesso(ramo, form.nome.value.trim());
+    } else {
+      const g = C.geral || {};
+      status.className = "form-status is-err";
+      status.innerHTML = `Não foi possível enviar agora. Tente novamente ou escreva para <a href="mailto:${esc(g.email || "andreabalduino.mkt@gmail.com")}">${esc(g.email || "andreabalduino.mkt@gmail.com")}</a>.`;
+      btn.disabled = false;
+      btn.querySelector(".btn-label").textContent = "Enviar";
+    }
+  });
+
+  function sucesso(ramo, nome) {
+    const k = C.contato || {};
+    const prazo = { projeto: k.obrigadoProjeto, evento: k.obrigadoEvento, outro: k.obrigadoOutro }[ramo] || "";
+    const primeiro = nome.split(" ")[0];
     form.innerHTML = `
       <div class="form-success" tabindex="-1">
         <div>
-          <h3>Mensagem recebida${first ? `, ${first}` : ""}!</h3>
-          <p>Obrigada pelo contato. Vou ler com atenção e retorno pelo e-mail informado em breve.</p>
+          <img class="success-sticker" src="assets/brand/coracao.png" alt="" aria-hidden="true">
+          <h3>${md(k.obrigadoTitulo || "Obrigada por preencher!")}${primeiro ? `<span class="success-name">${esc(primeiro)}</span>` : ""}</h3>
+          <p>${md(k.obrigadoTexto || "")}</p>
+          ${prazo ? `<p>${md(prazo)}</p>` : ""}
         </div>
       </div>`;
     form.querySelector(".form-success").focus();

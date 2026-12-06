@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel · Andréa Balduino</title>
+  <link rel="icon" href="../assets/img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- LOGIN -->
+  <main class="login" id="telaLogin">
+    <form class="login-card" id="formLogin">
+      <img class="login-selo" src="../assets/brand/selo-roxo.png" alt="" aria-hidden="true">
+      <span class="apoio">oi, Andréa! ✦</span>
+      <h1>Painel do site</h1>
+      <label>Senha
+        <input type="password" id="senha" autocomplete="current-password" required autofocus>
+      </label>
+      <button class="btn primary" type="submit">Entrar</button>
+      <p class="erro" id="erroLogin" role="alert"></p>
+    </form>
+  </main>
+
+  <!-- PAINEL -->
+  <div class="app" id="telaApp" hidden>
+    <header class="topo">
+      <img class="topo-logo" src="../assets/brand/logo-andrea-branco.png" alt="Andréa Balduino">
+      <div class="topo-acoes">
+        <span class="estado-salvo" id="estadoSalvo"></span>
+        <a class="btn ghost" href="/" target="_blank" rel="noopener">Ver site ↗</a>
+        <button class="btn ghost" id="sair">Sair</button>
+      </div>
+    </header>
+
+    <div class="corpo">
+      <nav class="menu" id="menu" aria-label="Seções do painel"></nav>
+
+      <main class="conteudo">
+        <div class="secao-topo">
+          <div>
+            <h2 id="secaoTitulo"></h2>
+            <p class="ajuda" id="secaoAjuda"></p>
+          </div>
+          <div class="secao-acoes" id="secaoAcoes"></div>
+        </div>
+        <div id="secaoCorpo"></div>
+      </main>
+    </div>
+
+    <div class="barra-salvar" id="barraSalvar" hidden>
+      <span>Você tem alterações não publicadas.</span>
+      <button class="btn ghost" id="btnDescartar" type="button">Descartar</button>
+      <button class="btn primary" id="btnSalvar" type="button">Salvar e publicar</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../js/dados.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

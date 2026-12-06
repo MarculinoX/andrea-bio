@@ -1,21 +1,64 @@
 # Landing page — Andréa Balduino | AB Marketing Estratégico
 
-Site estático (HTML, CSS e JS, sem build). Para visualizar, abra o `public/index.html` no navegador. Para publicar, siga o `PASSO-A-PASSO.md`.
+Site em HTML, CSS e JS (sem build) com um **painel de administração** em `/admin` para a Andréa editar textos, imagens e ver os contatos. O painel usa Netlify Functions + Netlify Blobs, mesma base do site da Geovana. Para publicar, siga o `PASSO-A-PASSO.md`.
+
+Para visualizar sem servidor, abra `public/index.html` no navegador: o site mostra o conteúdo padrão. O painel e o salvamento de contatos só funcionam publicados no Netlify.
 
 ```
-netlify.toml        configuração do Netlify (publica a pasta public)
-PASSO-A-PASSO.md    como publicar (GitHub + Netlify), igual ao site da Geovana
-public/             o site em si (é só isto que vai para a internet)
-  index.html        estrutura e textos das seções
-  css/style.css     visual: tema escuro + bloco TEMA CLARO no fim
-  js/main.js        CONFIG (WhatsApp, redes, Analytics, formulário) + interações
-  assets/img/       fotos, favicon e imagem de compartilhamento
-  assets/brand/     logos e stickers da identidade
-  assets/logos/     logos das clientes (originais) e web/ (versões reduzidas)
-  assets/fonts/     Gelica, Poppins e Professor em WOFF
+netlify.toml            configuração do Netlify (publica public/ e a API)
+package.json            dependência da API (@netlify/blobs)
+netlify/nucleo.mjs      lógica da API: conteúdo, login, imagens, contatos
+netlify/functions/api.mjs  liga o núcleo ao Netlify Blobs (rota /api/*)
+PASSO-A-PASSO.md        como publicar e configurar a senha (ADMIN_SENHA)
+public/                 o site em si
+  index.html            estrutura; textos editáveis marcados com data-c / data-img
+  admin/                painel (index.html, admin.css, admin.js)
+  css/style.css         visual: tema escuro + bloco TEMA CLARO
+  js/dados.js           CONTEÚDO PADRÃO (vale até o 1º salvamento no painel)
+  js/conteudo.js        aplica no site o conteúdo salvo no painel
+  js/main.js            CONFIG técnica (Analytics, formulário) + interações
+  assets/               imagens, marca, logos de clientes e fontes
   robots.txt, sitemap.xml
-id_visual/          arquivos-fonte da identidade (NÃO vai para o GitHub nem para o site)
+id_visual/              arquivos-fonte da identidade (NÃO vai para o GitHub nem para o site)
 ```
+
+## Prévia local (antes de publicar)
+
+Dê dois cliques em **`ver-site-local.bat`**. Ele abre o painel em `http://localhost:8888/admin`; o site fica em `http://localhost:8888`. É preciso ter o Node.js instalado.
+
+- **Senha do painel na prévia:** `andrea-local`. Ela só vale no seu computador. No site publicado, a senha é a da variável `ADMIN_SENHA` do Netlify.
+- **Dados separados:** o que for editado na prévia fica na pasta `.local` e **não** vai para o site publicado, nem para o GitHub (está no `.gitignore`). Para começar a prévia do zero, apague a pasta `.local`.
+- **Formulário:** na prévia, os contatos aparecem só no painel local. Os avisos no celular só funcionam no site publicado.
+- **Para encerrar:** feche a janela preta. O servidor (`ferramentas/servidor-local.mjs`) usa a mesma API do Netlify (`netlify/nucleo.mjs`) e só aceita conexões do próprio computador.
+
+## Painel de administração (/admin)
+
+- **Acesso:** `seusite/admin`, com a senha da variável de ambiente `ADMIN_SENHA` no Netlify. O login vale por 12 horas.
+- **Abas**, na ordem da página:
+  - Geral e contatos (aviso do topo, e-mail, WhatsApp, redes);
+  - Início;
+  - Faixas coloridas;
+  - Pra quem;
+  - Sobre mim (parágrafos, polaroids, selos, manifesto);
+  - Serviços;
+  - Palestras;
+  - Parcerias;
+  - Portfólio (cases com até 2 imagens e resultados);
+  - Logos de clientes;
+  - Contato (inclui a mensagem de agradecimento);
+  - Formulário (faixas de investimento e opções);
+  - **Contatos**.
+- **Como edita:**
+  - As alterações ficam pendentes até **Salvar e publicar**. Uma barra avisa quando há algo não publicado.
+  - Cada aba tem "Restaurar textos originais".
+  - Formatação nos textos: `**negrito**`, `==grifo colorido==`, `*itálico colorido*`, `__sublinhado ondulado__`.
+- **Imagens:** JPG, PNG ou WEBP. Fotos grandes são reduzidas no próprio navegador antes do envio (máx. 1800 px; logos, 900 px). Imagens que deixam de ser usadas são apagadas ao salvar.
+- **Contatos:**
+  - respostas do formulário, com filtro (não lidos, projetos, eventos, outros);
+  - botões "Responder por e-mail" e "WhatsApp";
+  - marcar como lido, copiar e apagar;
+  - **Baixar planilha (CSV)**, que abre no Excel.
+- **Segurança:** a senha fica só no Netlify. A sessão é um token assinado com validade. O site sempre escapa o texto vindo do painel e só aceita imagens do próprio site, do painel ou https. O `/admin` não é indexado.
 
 ## Caminhos de conversão (conforme o briefing)
 
@@ -27,49 +70,42 @@ id_visual/          arquivos-fonte da identidade (NÃO vai para o GitHub nem par
 
 ## Pendências: onde preencher
 
-1. **WhatsApp**: em `js/main.js`, `CONFIG.whatsapp` (só dígitos, com 55 + DDD). Enquanto estiver vazio, o botão não aparece.
-2. **Redes sociais**: em `CONFIG.social`. Links vazios não aparecem.
-3. **Google Analytics 4**: em `CONFIG.gaId`. Os eventos já configurados são `cta_click`, `generate_lead`, `contact_email`, `contact_partnership_email` e `contact_whatsapp`.
-4. **Search Console**: descomente a `<meta name="google-site-verification">` no `index.html` e cole o código. Depois, envie o `sitemap.xml`.
-5. **Endereço**: o site está configurado para `https://andreabalduino.netlify.app/`. Se mudar o nome no Netlify ou usar um domínio próprio, troque esse endereço (canonical, og:url, og:image, JSON-LD, robots.txt, sitemap.xml) pelo domínio final.
-6. **Fotos**: `andrea-provisoria.webp` (hero) e `andrea-polaroid.webp` (Sobre) são recortes da apresentação da identidade. Troque pelas fotos profissionais com o mesmo nome, ou ajuste o `src`. As polaroids "bastidores" e "no palco" são placeholders: troque o `<div class="ph ...">` por um `<img>`. Use WebP com até ~200 KB.
-7. **Imagem de compartilhamento**: `assets/img/og-image.jpg` (1200×630). Hoje é o slide final da apresentação.
-8. **Logos de clientes**: coloque o PNG (fundo transparente) em `assets/logos/`, gere uma versão com 180 px de altura em `assets/logos/web/` e adicione um `<li>` em `.clients-set` no `index.html`. Na faixa, elas aparecem em branco e ganham a cor original ao passar o mouse.
-   **Portfólio**: é um carrossel. Para adicionar um projeto, duplique um `<article class="case">`. Há um bloco comentado para resultados/métricas (`.stats`) e outro para a seção de depoimentos ("client love"). Só ative com depoimentos e números reais.
-9. **Identidade visual**: a paleta oficial fica nas variáveis do topo do `css/style.css`. Os cards de Serviços usam tons claros do laranja e do rosa para garantir a leitura do texto.
+1. **WhatsApp, redes e e-mail:** no painel, aba *Geral e contatos*. O WhatsApp aceita só o número com DDD, e o 55 é adicionado automaticamente. Sem número, o botão não aparece.
+2. **Google Analytics 4:** em `public/js/main.js`, `CONFIG.gaId`. Os eventos já configurados são `cta_click`, `form_step_2`, `generate_lead`, `contact_email`, `contact_partnership_email`, `contact_whatsapp`, `theme_toggle`, `motion_toggle` e `back_to_top`.
+3. **Search Console:** descomente a `<meta name="google-site-verification">` no `index.html` e cole o código. Depois, envie o `sitemap.xml`.
+4. **Endereço:** o site está configurado para `https://andreabalduino.netlify.app/`. Com domínio próprio, troque esse endereço em canonical, og:url, og:image, JSON-LD, robots.txt e sitemap.xml.
+5. **Fotos, imagens do portfólio e logos:** pelo painel. A foto do topo e a primeira polaroid ainda são recortes da apresentação da identidade.
+6. **Imagem de compartilhamento:** `public/assets/img/og-image.jpg` (1200×630). Hoje é o slide final da apresentação.
+7. **Depoimentos:** há um bloco comentado ("client love") no `index.html`. Só ative com depoimentos reais.
 
 ## Tipografia
 
-- **Gelica** (principal): títulos. **Poppins** (secundária): textos. **Professor** (apoio): frases manuscritas.
-- **A Professor só tem letras e números.** Acentos, vírgulas, parênteses e "&" ficam em branco. Use a classe `.script` só em frases sem acento e sem pontuação (ex.: "como posso ajudar", "bora conversar").
-- **Licença:** os arquivos da Gelica vieram de "fonnts.com". A Gelica é uma fonte comercial (Latinotype), e publicar no site exige **licença de webfont**. Confirme a licença com a designer da identidade antes de publicar. A Poppins é livre (OFL).
+- **Gelica** (principal): títulos.
+- **Poppins** (secundária): textos. As frases de apoio ("oi, eu sou a", "como posso ajudar"…) usam **Poppins Medium Italic** (`.script`), no lugar da antiga Professor, que foi removida.
+- **Licença:** os arquivos da Gelica vieram de "fonnts.com". A Gelica é uma fonte comercial (Latinotype), e publicar no site exige **licença de webfont**. Confirme a licença com a designer da identidade. A Poppins é livre (OFL).
 
-## Formulário
+## Formulário (2 etapas)
 
-- Envio via **FormSubmit** (gratuito, sem backend), direto para andreabalduino.mkt@gmail.com.
-  **No primeiro envio chega um e-mail de ativação. É preciso clicar em "Activate".** Só depois disso as mensagens passam a ser entregues.
-- Anti-spam: campo honeypot invisível e bloqueio de envios feitos em menos de 3 segundos.
-- Validação no navegador, mensagem de confirmação e consentimento LGPD obrigatório, com política de privacidade em modal.
-- Campos: nome, e-mail, WhatsApp (opcional), empresa (opcional), @ (opcional), tipo de interesse, como conheceu (opcional), mensagem e consentimento. O campo oculto `origem` registra de qual seção veio o clique.
-- Para trocar de serviço (Formspree, Web3Forms, backend próprio), altere `CONFIG.formEndpoint`.
+- **Etapa 1, sobre você:** nome, e-mail, WhatsApp, @, o que procura e por onde conheceu.
+- **Etapa 2:** muda conforme o interesse.
+  - **Serviços e projetos:** empresa, nicho, produtos, propósito, objetivos, dor do público, ticket médio, quando quer começar, serviços de interesse e **faixa de investimento mensal**.
+  - **Palestras e minicursos:** evento, formato, tema, data e cidade, público, modalidade e **faixa de cachê**.
+  - **Outros assuntos:** só a mensagem.
+- **Opções editáveis no painel:** faixas de investimento, prazos, "como conheceu", e também temas, formatos e serviços, que vêm das próprias seções do site.
+- **Envio:** as respostas são recebidas **somente no painel** (aba Contatos). Não há envio por e-mail.
+- **Aviso no celular:** a cada contato novo, o servidor manda uma mensagem curta com o nome, o assunto e o link do painel, por WhatsApp (CallMeBot) e/ou Telegram. Os canais são ativados por variáveis de ambiente no Netlify: `WHATSAPP_NUMERO` + `WHATSAPP_APIKEY` e/ou `TELEGRAM_TOKEN` + `TELEGRAM_CHAT_ID` (ver Parte 4 do `PASSO-A-PASSO.md`). Se o aviso falhar, o contato continua salvo. No painel, a aba Contatos mostra quais avisos estão ativos e tem um botão de teste.
+- **Anti-spam e LGPD:** campo invisível anti-robô, bloqueio de envios em menos de 3 segundos e consentimento LGPD obrigatório, com política de privacidade em modal.
+- **Agradecimento:** mensagem editável no painel, com prazo de retorno diferente para projetos e eventos.
 
 ## Publicação
 
-Funciona em qualquer hospedagem estática com HTTPS gratuito: **Netlify, Vercel, Cloudflare Pages ou GitHub Pages**. Basta enviar a pasta e apontar o domínio. O SSL é automático.
+Netlify, ligado ao repositório do GitHub. Ver `PASSO-A-PASSO.md`. A senha do painel fica na variável de ambiente `ADMIN_SENHA`.
 
 ## Temas claro e escuro
 
 - O botão de sol/lua no topo alterna os temas, e a escolha fica salva no navegador da pessoa. O padrão é o **escuro**.
 - Também dá para abrir o site já num tema pelo link: `?tema=claro` ou `?tema=escuro`.
 - As regras do tema claro ficam no bloco `TEMA CLARO`, no fim do `css/style.css`.
-
-## Portfólio: imagens dos projetos
-
-Cada case tem um espaço tracejado escrito "imagem do projeto". Para preencher:
-
-1. Salve as imagens em `assets/img/portfolio/` (WebP, proporção 4:5, até ~200 KB).
-2. No `index.html`, troque `<div class="shot-ph">…</div>` dentro de `.shot-main` por `<img src="assets/img/portfolio/arquivo.webp" alt="descrição">`.
-3. A carta de trás (`.shot-back`) pode receber uma segunda imagem do mesmo jeito.
 
 ## Movimento
 
