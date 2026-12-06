@@ -157,6 +157,8 @@ export function criarApi({ store, senha, env = () => "" }) {
           campos,
           data: new Date().toISOString(),
           lido: false,
+          etapa: "", // vazio = primeira coluna do quadro (entrada)
+          nota: "",
         });
         // Aviso no celular. Uma falha aqui nunca impede o contato de ser salvo.
         try {
@@ -211,6 +213,22 @@ export function criarApi({ store, senha, env = () => "" }) {
         return json(resultado);
       }
 
+      /* ----- etapas do quadro de contatos (colunas do kanban) ----- */
+      if (r0 === "etapas" && m === "GET") {
+        return json((await store("config").get("etapas", { type: "json" })) ?? null);
+      }
+      if (r0 === "etapas" && m === "PUT") {
+        const b = await req.json().catch(() => null);
+        const etapas = (Array.isArray(b) ? b : []).slice(0, 12).map((e) => ({
+          id: texto(e?.id, 40).replace(/[^a-z0-9-]/gi, ""),
+          nome: texto(e?.nome, 40).trim() || "Etapa",
+          cor: texto(e?.cor, 20).replace(/[^a-z-]/gi, ""),
+        })).filter((e) => e.id);
+        if (!etapas.length) return json({ erro: "O quadro precisa de pelo menos uma etapa." }, 400);
+        await store("config").setJSON("etapas", etapas);
+        return json(etapas);
+      }
+
       if (r0 === "contatos" && !r1 && m === "GET") {
         const s = store("contatos");
         const { blobs } = await s.list();
@@ -223,8 +241,12 @@ export function criarApi({ store, senha, env = () => "" }) {
         const s = store("contatos");
         const atual = await s.get(r1, { type: "json" });
         if (!atual) return json({ erro: "Contato não encontrado." }, 404);
-        const { lido } = await req.json().catch(() => ({}));
-        await s.setJSON(r1, { ...atual, lido: Boolean(lido) });
+        const b = await req.json().catch(() => ({}));
+        const novo = { ...atual };
+        if ("lido" in b) novo.lido = Boolean(b.lido);
+        if ("etapa" in b) novo.etapa = texto(b.etapa, 40);
+        if ("nota" in b) novo.nota = texto(b.nota, 3000);
+        await s.setJSON(r1, novo);
         return json({ ok: true });
       }
 

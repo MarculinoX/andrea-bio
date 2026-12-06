@@ -61,11 +61,15 @@ Dê dois cliques em **`ver-site-local.bat`**. Ele abre o painel em `http://local
   - Cada aba tem "Restaurar textos originais".
   - Formatação nos textos: `**negrito**`, `==grifo colorido==`, `*itálico colorido*`, `__sublinhado ondulado__`.
 - **Imagens:** JPG, PNG ou WEBP. Fotos grandes são reduzidas no próprio navegador antes do envio (máx. 1800 px; logos, 900 px). Imagens que deixam de ser usadas são apagadas ao salvar.
-- **Contatos:**
-  - respostas do formulário, com filtro (não lidos, projetos, eventos, outros);
-  - botões "Responder por e-mail" e "WhatsApp";
-  - marcar como lido, copiar e apagar;
-  - **Baixar planilha (CSV)**, que abre no Excel.
+- **Contatos (quadro kanban):**
+  - **Etapas:** os contatos ficam em colunas, que por padrão são Não lido, Lido, Respondido, Fechado e Sem retorno.
+    - É possível renomear (clique no título), trocar a cor, mover para os lados, criar e excluir etapas.
+    - A primeira coluna é a "entrada": os contatos novos chegam nela, e o número no menu conta os contatos que estão lá.
+    - As etapas ficam salvas no servidor, não no conteúdo público do site.
+  - **Arrastar:** no computador, arraste o card inteiro; no celular, use a alça ⠿.
+  - **Ficha (ao clicar no card):** todas as respostas, botões de etapa, "Responder no Gmail", WhatsApp, copiar e apagar, mais **Anotações** privadas que salvam sozinhas.
+  - **No topo:** resumo (novos, nesta semana, total), busca por nome, e-mail ou empresa, e filtro por tipo.
+  - **Baixar planilha (CSV):** inclui a etapa e as anotações.
 - **Segurança:** a senha fica só no Netlify. A sessão é um token assinado com validade. O site sempre escapa o texto vindo do painel e só aceita imagens do próprio site, do painel ou https. O `/admin` não é indexado.
 
 ## Caminhos de conversão (conforme o briefing)

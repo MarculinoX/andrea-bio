@@ -188,7 +188,6 @@
   const abertos = new Set();
 
   /* ---------- menu ---------- */
-  const naoLidos = () => contatos.filter((c) => !c.lido).length;
   const desenhaMenu = () => {
     $("#menu").innerHTML = ABAS.map((a) => {
       if (a.sep) return '<div class="sep"></div>';
@@ -287,6 +286,7 @@
   function desenha() {
     const aba = ABAS.find((a) => a.id === atual);
     $("#secaoTitulo").textContent = aba.nome;
+    $(".conteudo").classList.toggle("largo", Boolean(aba.especial));
     if (aba.especial) return desenhaContatos();
     $("#secaoAjuda").textContent = aba.ajuda || "";
     $("#secaoAcoes").innerHTML = `<button type="button" class="btn small ghost" data-acao="restaurar">Restaurar textos originais desta seção</button>`;
@@ -479,10 +479,57 @@
   document.addEventListener("click", (e) => {
     $$("details.mais-email[open]").forEach((d) => { if (!d.contains(e.target)) d.open = false; });
   });
+  /* =========================================================
+     CONTATOS EM QUADRO (kanban)
+     - Colunas = etapas (editáveis: nome, cor, ordem; dá para criar e excluir).
+     - A 1ª etapa é a "entrada": os contatos novos chegam nela.
+     - Arrastar: no computador, o card inteiro; no celular, pela alça ⠿.
+     - Clique no card: ficha completa, anotações e ações.
+     ========================================================= */
   const ROTULO_RAMO = { projeto: "Serviços e projetos", evento: "Palestras e eventos", outro: "Outros assuntos" };
+  const CORES_ETAPA = { rosa: "#E861A4", lilas: "#B57BE6", amarelo: "#F5B820", laranja: "#FF7031", roxo: "#8534BF", verde: "#2E9E62", azul: "#3D7FD9", cinza: "#8C7F96" };
+  const ETAPAS_PADRAO = [
+    { id: "nao-lido", nome: "Não lido", cor: "rosa" },
+    { id: "lido", nome: "Lido", cor: "lilas" },
+    { id: "respondido", nome: "Respondido", cor: "amarelo" },
+    { id: "fechado", nome: "Fechado", cor: "verde" },
+    { id: "sem-retorno", nome: "Sem retorno", cor: "cinza" },
+  ];
+  let etapas = clone(ETAPAS_PADRAO);
+  let busca = "";
+  let tipo = "todos";
+  let fichaAberta = null;
+
+  const entrada = () => etapas[0] && etapas[0].id;
+  const etapaDe = (c) => {
+    if (etapas.some((e) => e.id === c.etapa)) return c.etapa;
+    if (c.lido) return (etapas.find((e) => e.id === "lido") || etapas[1] || etapas[0]).id; // contatos antigos já lidos
+    return entrada();
+  };
+  const corDe = (e) => CORES_ETAPA[e.cor] || CORES_ETAPA.lilas;
+  const naoLidos = () => contatos.filter((c) => etapaDe(c) === entrada()).length;
+  const ha = (iso) => {
+    const s = (Date.now() - new Date(iso)) / 1000;
+    if (s < 60) return "agora";
+    if (s < 3600) return `há ${Math.floor(s / 60)} min`;
+    if (s < 86400) return `há ${Math.floor(s / 3600)} h`;
+    const d = Math.floor(s / 86400);
+    if (d === 1) return "ontem";
+    if (d < 7) return `há ${d} dias`;
+    return new Date(iso).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" });
+  };
+  const visivel = (c) => {
+    if (tipo !== "todos" && c.ramo !== tipo) return false;
+    if (!busca) return true;
+    const alvo = (c.campos || []).map(([, v]) => v).join(" ").toLowerCase();
+    return alvo.includes(busca.toLowerCase());
+  };
+
   async function carregarContatos() {
     try {
       contatos = await api("contatos");
+      const salvas = await api("etapas").catch(() => null);
+      if (Array.isArray(salvas) && salvas.length) etapas = salvas;
       avisos = await api("notificacoes").catch(() => null);
       desenhaMenu();
       if (atual === "contatos") desenhaContatos();
@@ -490,89 +537,388 @@
       if (err.message !== "sessão") toast("Não consegui carregar os contatos: " + err.message, true);
     }
   }
-  function desenhaContatos() {
-    $("#secaoAjuda").textContent = "Respostas do formulário do site. Elas chegam somente aqui, e só você vê esta lista.";
-    $("#secaoAcoes").innerHTML = `
-      <button type="button" class="btn small" data-c-acao="atualizar">Atualizar</button>
-      <button type="button" class="btn small" data-c-acao="csv" ${contatos.length ? "" : "disabled"}>Baixar planilha (CSV)</button>`;
-    const filtros = [["todos", "Todos"], ["novos", "Não lidos"], ["projeto", "Serviços e projetos"], ["evento", "Palestras e eventos"], ["outro", "Outros"]];
-    const lista = contatos.filter((c) => filtro === "todos" || (filtro === "novos" ? !c.lido : c.ramo === filtro));
-    const estado = (on) => (on ? '<b class="on">ativo</b>' : '<b class="off">não configurado</b>');
-    const quadroAvisos = `
-      <div class="avisos">
-        <div>
-          <strong>Avisos no celular</strong>
-          <p>Quando chega um contato novo, você recebe uma mensagem com o nome, o assunto e o link do painel.</p>
-          <p class="canais">WhatsApp: ${estado(avisos?.whatsapp)} · Telegram: ${estado(avisos?.telegram)}</p>
-          ${avisos && !avisos.whatsapp && !avisos.telegram ? '<p class="dica">Para ativar, siga a parte "Avisos no celular" do PASSO-A-PASSO (configuração feita uma vez no Netlify).</p>' : ""}
-        </div>
-        <button type="button" class="btn small" data-c-acao="teste-aviso" ${avisos && (avisos.whatsapp || avisos.telegram) ? "" : "disabled"}>Enviar aviso de teste</button>
-      </div>`;
-    $("#secaoCorpo").innerHTML = quadroAvisos + `
-      <div class="filtros">${filtros.map(([id, nome]) => `<button type="button" class="btn small" data-filtro="${id}" aria-pressed="${filtro === id}">${nome}</button>`).join("")}</div>
-      ${lista.length ? `<div class="lista">${lista.map((c) => {
-        const tel = valorDe(c, "WhatsApp / telefone").replace(/\D/g, "");
-        const wa = tel.length >= 10 ? (tel.length <= 11 ? "55" + tel : tel) : "";
-        return `<article class="lead ${c.lido ? "" : "novo"}">
-          <div class="lead-topo">
-            <strong>${esc(valorDe(c, "Nome") || "(sem nome)")}</strong>
-            <span class="meta">${new Date(c.data).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}</span>
-          </div>
-          <div>${c.lido ? "" : '<span class="tag novo">novo</span> '}<span class="tag ${esc(c.ramo)}">${esc(c.interesse || ROTULO_RAMO[c.ramo] || "")}</span>${c.origem ? ` <span class="meta">· veio de: ${esc(c.origem)}</span>` : ""}</div>
-          <dl>${(c.campos || []).map(([r, v]) => `<dt>${esc(r)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
-          <div class="lead-acoes">
-            ${botoesEmail(c)}
-            ${wa ? `<a class="btn small" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
-            <button type="button" class="btn small" data-c-acao="lido" data-id="${esc(c.id)}">${c.lido ? "Marcar como não lido" : "Marcar como lido"}</button>
-            <button type="button" class="btn small" data-c-acao="copiar" data-id="${esc(c.id)}">Copiar</button>
-            <button type="button" class="btn small danger" data-c-acao="apagar" data-id="${esc(c.id)}">Apagar</button>
-          </div>
-        </article>`;
-      }).join("")}</div>` : `<p class="vazio">${contatos.length ? "Nenhum contato neste filtro." : "Nenhum contato por enquanto. Quando alguém preencher o formulário do site, ele aparece aqui. ✦"}</p>`}`;
+  const salvarEtapas = async () => {
+    try { etapas = await api("etapas", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify(etapas) }); }
+    catch (err) { if (err.message !== "sessão") toast("Não consegui salvar as etapas: " + err.message, true); }
+  };
+  const atualizarContato = (c, dados) =>
+    api("contatos/" + encodeURIComponent(c.id), { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify(dados) });
+
+  async function mover(c, etapaId) {
+    if (!c || etapaDe(c) === etapaId) return;
+    const antes = { etapa: c.etapa, lido: c.lido };
+    c.etapa = etapaId;
+    c.lido = etapaId !== entrada();
+    desenhaMenu();
+    desenhaQuadro(c.id);
+    if (fichaAberta === c.id) desenhaFicha(c);
+    try { await atualizarContato(c, { etapa: c.etapa, lido: c.lido }); }
+    catch (err) {
+      Object.assign(c, antes); desenhaMenu(); desenhaQuadro();
+      if (err.message !== "sessão") toast("Não consegui mover: " + err.message, true);
+    }
   }
-  document.addEventListener("click", async (e) => {
-    const f = e.target.closest("[data-filtro]");
-    if (f) { filtro = f.dataset.filtro; desenhaContatos(); return; }
-    const b = e.target.closest("[data-c-acao]");
-    if (!b) return;
-    const c = contatos.find((x) => x.id === b.dataset.id);
+
+  /* ---------- tela ---------- */
+  function desenhaContatos() {
+    $("#secaoAjuda").textContent = "Arraste os cards entre as etapas para organizar seus contatos. Clique em um card para ver tudo e fazer anotações.";
+    $("#secaoAcoes").innerHTML = `
+      <button type="button" class="btn small" data-k="atualizar">↻ Atualizar</button>
+      <button type="button" class="btn small" data-k="csv" ${contatos.length ? "" : "disabled"}>Baixar planilha</button>
+      <button type="button" class="btn small primary" data-k="nova-etapa">+ Nova etapa</button>`;
+    const semana = contatos.filter((c) => Date.now() - new Date(c.data) < 7 * 86400e3).length;
+    const estado = (on) => (on ? '<b class="on">ativo</b>' : '<b class="off">desligado</b>');
+    const temAviso = avisos && (avisos.whatsapp || avisos.telegram);
+    const tipos = [["todos", "Todos"], ["projeto", "Serviços e projetos"], ["evento", "Palestras e eventos"], ["outro", "Outros"]];
+    $("#secaoCorpo").innerHTML = `
+      <div class="k-resumo">
+        <div class="k-num k-num-rosa"><img src="../assets/brand/coracao.png" alt=""><b>${naoLidos()}</b><span>novos para ver</span></div>
+        <div class="k-num k-num-amarelo"><img src="../assets/brand/estrela-ab.png" alt=""><b>${semana}</b><span>nesta semana</span></div>
+        <div class="k-num k-num-lilas"><img src="../assets/brand/balao.png" alt=""><b>${contatos.length}</b><span>no total</span></div>
+        <details class="k-avisos">
+          <summary>Avisos no celular: WhatsApp ${estado(avisos?.whatsapp)} · Telegram ${estado(avisos?.telegram)}</summary>
+          <p>Quando chega um contato novo, você recebe uma mensagem com o nome, o assunto e o link do painel.${temAviso ? "" : ' Para ativar, siga a parte "Avisos no celular" do PASSO-A-PASSO.'}</p>
+          <button type="button" class="btn small" data-k="teste-aviso" ${temAviso ? "" : "disabled"}>Enviar aviso de teste</button>
+        </details>
+      </div>
+      <div class="k-barra">
+        <label class="k-busca"><span aria-hidden="true">⌕</span><input type="search" placeholder="Buscar por nome, e-mail, empresa…" value="${esc(busca)}" data-k-busca aria-label="Buscar contato"></label>
+        <div class="k-tipos">${tipos.map(([id, nome]) => `<button type="button" class="chip-tipo" data-k-tipo="${id}" aria-pressed="${tipo === id}">${nome}</button>`).join("")}</div>
+      </div>
+      <div class="quadro" id="quadro"></div>`;
+    desenhaQuadro();
+  }
+
+  function cardHTML(c, destaque) {
+    const nome = valorDe(c, "Nome") || "(sem nome)";
+    const invest = valorDe(c, "Investimento disponível");
+    const empresa = valorDe(c, "Empresa / marca") || valorDe(c, "Evento / instituição");
+    return `<article class="kcard ${destaque ? "chegou" : ""}" data-id="${esc(c.id)}" tabindex="0" aria-label="Contato de ${esc(nome)}">
+      <div class="kcard-topo">
+        <span class="alca" title="Arrastar" aria-hidden="true">⠿</span>
+        <strong>${esc(nome)}</strong>
+        <span class="kcard-ha" title="${esc(new Date(c.data).toLocaleString("pt-BR"))}">${ha(c.data)}</span>
+      </div>
+      ${empresa ? `<p class="kcard-sub">${esc(empresa)}</p>` : ""}
+      <div class="kcard-tags"><span class="tag ${esc(c.ramo)}">${esc(c.interesse || ROTULO_RAMO[c.ramo] || "Contato")}</span></div>
+      ${invest ? `<p class="kcard-invest">${esc(invest)}</p>` : ""}
+      ${c.nota ? `<p class="kcard-nota" title="${esc(c.nota)}">✎ ${esc(c.nota.slice(0, 70))}${c.nota.length > 70 ? "…" : ""}</p>` : ""}
+    </article>`;
+  }
+
+  function desenhaQuadro(destaqueId) {
+    const q = $("#quadro");
+    if (!q) return;
+    const rolagem = q.scrollLeft;
+    q.innerHTML = etapas.map((e, i) => {
+      const daEtapa = contatos.filter((c) => etapaDe(c) === e.id).sort((a, b) => (a.data < b.data ? 1 : -1));
+      const mostrados = daEtapa.filter(visivel);
+      return `<section class="coluna" data-etapa="${esc(e.id)}" style="--cor:${corDe(e)}">
+        <header class="coluna-topo">
+          <span class="ponto"></span>
+          <h3 class="coluna-nome" data-k="renomear" data-etapa="${esc(e.id)}" title="Clique para renomear">${esc(e.nome)}</h3>
+          <span class="contador">${mostrados.length}${mostrados.length !== daEtapa.length ? `/${daEtapa.length}` : ""}</span>
+          ${i === 0 ? '<span class="selo-entrada" title="Os contatos novos chegam aqui">entrada</span>' : ""}
+          <details class="coluna-menu">
+            <summary aria-label="Opções da etapa ${esc(e.nome)}">⋯</summary>
+            <div class="coluna-menu-lista">
+              <button type="button" data-k="renomear" data-etapa="${esc(e.id)}">Renomear</button>
+              <div class="cores">${Object.keys(CORES_ETAPA).map((cor) => `<button type="button" class="cor ${e.cor === cor ? "on" : ""}" style="--c:${CORES_ETAPA[cor]}" data-k="cor" data-cor="${cor}" data-etapa="${esc(e.id)}" title="${cor}"></button>`).join("")}</div>
+              <button type="button" data-k="esquerda" data-etapa="${esc(e.id)}" ${i === 0 ? "disabled" : ""}>← Mover para a esquerda</button>
+              <button type="button" data-k="direita" data-etapa="${esc(e.id)}" ${i === etapas.length - 1 ? "disabled" : ""}>Mover para a direita →</button>
+              <button type="button" class="perigo" data-k="excluir-etapa" data-etapa="${esc(e.id)}" ${etapas.length === 1 ? "disabled" : ""}>Excluir etapa</button>
+            </div>
+          </details>
+        </header>
+        <div class="coluna-corpo">
+          ${mostrados.map((c) => cardHTML(c, c.id === destaqueId)).join("") || `<div class="coluna-vazia"><img src="../assets/brand/brilho-lilas.png" alt=""><span>${daEtapa.length ? "Nenhum card neste filtro" : "Arraste um card para cá"}</span></div>`}
+        </div>
+      </section>`;
+    }).join("");
+    q.scrollLeft = rolagem;
+  }
+
+  /* ---------- ficha do contato ---------- */
+  let fichaDialog = null;
+  function desenhaFicha(c) {
+    if (!fichaDialog) {
+      fichaDialog = document.createElement("dialog");
+      fichaDialog.className = "ficha";
+      document.body.appendChild(fichaDialog);
+      fichaDialog.addEventListener("close", () => { fichaAberta = null; });
+      fichaDialog.addEventListener("click", (e) => { if (e.target === fichaDialog) fichaDialog.close(); }); // clique fora fecha
+    }
+    fichaAberta = c.id;
+    const tel = valorDe(c, "WhatsApp / telefone").replace(/\D/g, "");
+    const wa = tel.length >= 10 ? (tel.length <= 11 ? "55" + tel : tel) : "";
+    const atualE = etapaDe(c);
+    fichaDialog.innerHTML = `
+      <div class="ficha-topo">
+        <div>
+          <span class="tag ${esc(c.ramo)}">${esc(c.interesse || ROTULO_RAMO[c.ramo] || "Contato")}</span>
+          <h3>${esc(valorDe(c, "Nome") || "(sem nome)")}</h3>
+          <p class="meta">Chegou ${esc(new Date(c.data).toLocaleString("pt-BR", { dateStyle: "long", timeStyle: "short" }))}${c.origem ? ` · veio de: ${esc(c.origem)}` : ""}</p>
+        </div>
+        <button type="button" class="fechar" data-k="fechar-ficha" aria-label="Fechar">✕</button>
+      </div>
+      <div class="ficha-etapas" role="group" aria-label="Etapa">
+        ${etapas.map((e) => `<button type="button" style="--cor:${corDe(e)}" data-k="mover" data-etapa="${esc(e.id)}" data-id="${esc(c.id)}" aria-pressed="${e.id === atualE}">${esc(e.nome)}</button>`).join("")}
+      </div>
+      <div class="lead-acoes ficha-acoes">
+        ${botoesEmail(c)}
+        ${wa ? `<a class="btn small" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+        <button type="button" class="btn small" data-c-acao="copiar" data-id="${esc(c.id)}">Copiar respostas</button>
+      </div>
+      <dl class="ficha-dados">${(c.campos || []).map(([r, v]) => `<dt>${esc(r)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+      <label class="ficha-nota">
+        <span>Anotações <small>(só você vê; salva sozinho)</small></span>
+        <textarea data-k-nota="${esc(c.id)}" placeholder="Ex.: liguei dia 10, mandar proposta na sexta…">${esc(c.nota || "")}</textarea>
+        <small class="nota-estado" aria-live="polite"></small>
+      </label>
+      <div class="ficha-rodape">
+        <button type="button" class="btn small danger" data-c-acao="apagar" data-id="${esc(c.id)}">Apagar contato</button>
+      </div>`;
+    if (!fichaDialog.open) fichaDialog.showModal();
+  }
+
+  /* anotações: salvam sozinhas (pausa ao digitar ou ao sair do campo) */
+  let tNota = null;
+  const salvarNota = async (ta) => {
+    const c = contatos.find((x) => x.id === ta.dataset.kNota);
+    if (!c || c.nota === ta.value) return;
+    const estado = ta.parentElement.querySelector(".nota-estado");
+    estado.textContent = "salvando…";
     try {
-      switch (b.dataset.cAcao) {
-        case "atualizar": await carregarContatos(); toast("Lista atualizada"); break;
-        case "lido":
-          await api("contatos/" + encodeURIComponent(c.id), { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ lido: !c.lido }) });
-          c.lido = !c.lido; desenhaMenu(); desenhaContatos(); break;
-        case "copiar-email":
-          await navigator.clipboard.writeText(valorDe(c, "E-mail"));
-          b.closest("details").open = false;
-          toast("E-mail copiado ✓"); break;
-        case "copiar":
-          await navigator.clipboard.writeText([`${c.interesse} — ${new Date(c.data).toLocaleString("pt-BR")}`, ...(c.campos || []).map(([r, v]) => `${r}: ${v}`)].join("\n"));
-          toast("Copiado ✓"); break;
-        case "apagar":
-          if (!confirm(`Apagar o contato de ${valorDe(c, "Nome") || "esta pessoa"}? Não dá para desfazer.`)) return;
-          await api("contatos/" + encodeURIComponent(c.id), { method: "DELETE" });
-          contatos = contatos.filter((x) => x.id !== c.id); desenhaMenu(); desenhaContatos(); toast("Contato apagado"); break;
-        case "csv": baixarCSV(); break;
-        case "teste-aviso": {
-          b.disabled = true;
+      await atualizarContato(c, { nota: ta.value });
+      c.nota = ta.value;
+      estado.textContent = "salvo ✓";
+      desenhaQuadro();
+    } catch (err) { estado.textContent = "não salvou: " + err.message; }
+  };
+  document.addEventListener("input", (e) => {
+    const ta = e.target.closest("[data-k-nota]");
+    if (ta) { clearTimeout(tNota); tNota = setTimeout(() => salvarNota(ta), 900); return; }
+    const b = e.target.closest("[data-k-busca]");
+    if (b) { busca = b.value.trim(); desenhaQuadro(); }
+  });
+  document.addEventListener("focusout", (e) => {
+    const ta = e.target.closest && e.target.closest("[data-k-nota]");
+    if (ta) { clearTimeout(tNota); salvarNota(ta); }
+  });
+
+  /* ---------- renomear etapa (no próprio título) ---------- */
+  function renomear(id) {
+    const h = $(`.coluna[data-etapa="${CSS.escape(id)}"] .coluna-nome`);
+    const e = etapas.find((x) => x.id === id);
+    if (!h || !e) return;
+    $$("details.coluna-menu[open]").forEach((d) => (d.open = false));
+    const input = document.createElement("input");
+    input.className = "coluna-nome-input";
+    input.value = e.nome;
+    input.maxLength = 40;
+    h.replaceWith(input);
+    input.focus();
+    input.select();
+    let feito = false;
+    const concluir = async (salvar) => {
+      if (feito) return;
+      feito = true;
+      const novo = input.value.trim();
+      if (salvar && novo && novo !== e.nome) { e.nome = novo; desenhaQuadro(); await salvarEtapas(); toast("Etapa renomeada ✓"); }
+      else desenhaQuadro();
+    };
+    input.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter") { ev.preventDefault(); concluir(true); }
+      if (ev.key === "Escape") concluir(false);
+    });
+    input.addEventListener("blur", () => concluir(true));
+  }
+
+  /* ---------- cliques do quadro e da ficha ---------- */
+  document.addEventListener("click", async (e) => {
+    // fecha menus de etapa ao clicar fora
+    $$("details.coluna-menu[open]").forEach((d) => { if (!d.contains(e.target)) d.open = false; });
+
+    const t = e.target.closest("[data-k-tipo]");
+    if (t) { tipo = t.dataset.kTipo; $$("[data-k-tipo]").forEach((b) => b.setAttribute("aria-pressed", String(b === t))); desenhaQuadro(); return; }
+
+    const card = e.target.closest(".kcard");
+    if (card && !e.target.closest("button, a, summary") && !ignorarClique) {
+      const c = contatos.find((x) => x.id === card.dataset.id);
+      if (c) desenhaFicha(c);
+      return;
+    }
+
+    const b = e.target.closest("[data-k]");
+    if (!b) return;
+    const e1 = etapas.find((x) => x.id === b.dataset.etapa);
+    const i = etapas.indexOf(e1);
+    switch (b.dataset.k) {
+      case "atualizar": await carregarContatos(); toast("Quadro atualizado"); break;
+      case "csv": baixarCSV(); break;
+      case "fechar-ficha": fichaDialog && fichaDialog.close(); break;
+      case "mover": await mover(contatos.find((x) => x.id === b.dataset.id), b.dataset.etapa); break;
+      case "renomear": renomear(b.dataset.etapa); break;
+      case "cor": e1.cor = b.dataset.cor; desenhaQuadro(); await salvarEtapas(); break;
+      case "esquerda": case "direita": {
+        const j = b.dataset.k === "esquerda" ? i - 1 : i + 1;
+        if (j < 0 || j >= etapas.length) return;
+        [etapas[i], etapas[j]] = [etapas[j], etapas[i]];
+        desenhaMenu(); desenhaQuadro(); await salvarEtapas();
+        if (j === 0 || i === 0) toast(`“${etapas[0].nome}” agora é a etapa de entrada dos contatos novos.`);
+        break;
+      }
+      case "nova-etapa": {
+        const usadas = etapas.map((x) => x.cor);
+        const cor = Object.keys(CORES_ETAPA).find((k) => !usadas.includes(k)) || "lilas";
+        const nova = { id: "etapa-" + Date.now().toString(36), nome: "Nova etapa", cor };
+        etapas.push(nova);
+        desenhaQuadro();
+        await salvarEtapas();
+        const q = $("#quadro"); if (q) q.scrollLeft = q.scrollWidth;
+        renomear(nova.id);
+        break;
+      }
+      case "excluir-etapa": {
+        if (etapas.length === 1) return;
+        const dentro = contatos.filter((c) => etapaDe(c) === e1.id);
+        const destino = etapas.find((x) => x.id !== e1.id);
+        const msg = dentro.length
+          ? `Excluir a etapa “${e1.nome}”? Os ${dentro.length} contato(s) dela vão para “${destino.nome}”.`
+          : `Excluir a etapa “${e1.nome}”?`;
+        if (!confirm(msg)) return;
+        etapas.splice(i, 1);
+        await salvarEtapas();
+        for (const c of dentro) { c.etapa = destino.id; c.lido = destino.id !== entrada(); atualizarContato(c, { etapa: c.etapa, lido: c.lido }).catch(() => {}); }
+        desenhaMenu(); desenhaQuadro();
+        toast("Etapa excluída");
+        break;
+      }
+      case "teste-aviso": {
+        b.disabled = true;
+        try {
           const r = await api("notificacoes/teste", { method: "POST" });
           const nomes = { whatsapp: "WhatsApp", telegram: "Telegram" };
           const falhas = Object.entries(r).filter(([, v]) => v !== "ok");
           if (falhas.length) toast("Não chegou no " + falhas.map(([k, v]) => `${nomes[k]} (${v})`).join(", "), true);
           else toast("Aviso de teste enviado ✓ Confira o celular.");
-          b.disabled = false;
-          break;
-        }
+        } catch (err) { if (err.message !== "sessão") toast(err.message, true); }
+        b.disabled = false;
+        break;
+      }
+    }
+  });
+  // teclado: Enter abre a ficha do card focado
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    const card = e.target.closest && e.target.closest(".kcard");
+    if (card) { const c = contatos.find((x) => x.id === card.dataset.id); if (c) desenhaFicha(c); }
+  });
+
+  /* ações da ficha: copiar, copiar e-mail, apagar */
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-c-acao]");
+    if (!b) return;
+    const c = contatos.find((x) => x.id === b.dataset.id);
+    try {
+      switch (b.dataset.cAcao) {
+        case "copiar-email":
+          await navigator.clipboard.writeText(valorDe(c, "E-mail"));
+          b.closest("details").open = false;
+          toast("E-mail copiado ✓"); break;
+        case "copiar":
+          await navigator.clipboard.writeText([`${c.interesse} — ${new Date(c.data).toLocaleString("pt-BR")}`, ...(c.campos || []).map(([r, v]) => `${r}: ${v}`), c.nota ? `Anotações: ${c.nota}` : ""].filter(Boolean).join("\n"));
+          toast("Copiado ✓"); break;
+        case "apagar":
+          if (!confirm(`Apagar o contato de ${valorDe(c, "Nome") || "esta pessoa"}? Não dá para desfazer.`)) return;
+          await api("contatos/" + encodeURIComponent(c.id), { method: "DELETE" });
+          contatos = contatos.filter((x) => x.id !== c.id);
+          fichaDialog && fichaDialog.close();
+          desenhaMenu(); desenhaContatos(); toast("Contato apagado"); break;
       }
     } catch (err) { if (err.message !== "sessão") toast(err.message, true); }
   });
+
+  /* ---------- arrastar e soltar (mouse e toque) ---------- */
+  let arrasto = null;
+  let ignorarClique = false;
+  document.addEventListener("pointerdown", (e) => {
+    const card = e.target.closest(".kcard");
+    if (!card || e.button !== 0 || e.target.closest("button, a, input, textarea, summary")) return;
+    const pelaAlca = Boolean(e.target.closest(".alca"));
+    if (e.pointerType !== "mouse" && !pelaAlca) return; // no toque, arrasta só pela alça (o resto rola a tela)
+    const r = card.getBoundingClientRect();
+    arrasto = { card, id: card.dataset.id, x0: e.clientX, y0: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top, iniciado: false, alvo: null };
+    if (pelaAlca) { e.preventDefault(); iniciarArrasto(e); }
+  });
+  function iniciarArrasto(e) {
+    const r = arrasto.card.getBoundingClientRect();
+    const g = arrasto.card.cloneNode(true);
+    g.classList.add("fantasma");
+    g.style.width = r.width + "px";
+    document.body.appendChild(g);
+    arrasto.fantasma = g;
+    arrasto.iniciado = true;
+    arrasto.card.classList.add("arrastando");
+    document.body.classList.add("arrastando-card");
+    moverFantasma(e);
+  }
+  function moverFantasma(e) {
+    const g = arrasto.fantasma;
+    g.style.left = e.clientX - arrasto.dx + "px";
+    g.style.top = e.clientY - arrasto.dy + "px";
+    g.hidden = true;
+    const col = document.elementFromPoint(e.clientX, e.clientY)?.closest(".coluna");
+    g.hidden = false;
+    if (arrasto.alvo !== col) {
+      arrasto.alvo?.classList.remove("receber");
+      col?.classList.add("receber");
+      arrasto.alvo = col;
+    }
+    // rola o quadro quando o card chega perto da borda
+    const q = $("#quadro");
+    if (q) {
+      const qr = q.getBoundingClientRect();
+      if (e.clientX > qr.right - 60) q.scrollLeft += 18;
+      else if (e.clientX < qr.left + 60) q.scrollLeft -= 18;
+    }
+  }
+  document.addEventListener("pointermove", (e) => {
+    if (!arrasto) return;
+    if (!arrasto.iniciado) {
+      if (Math.hypot(e.clientX - arrasto.x0, e.clientY - arrasto.y0) < 6) return;
+      iniciarArrasto(e);
+    }
+    e.preventDefault();
+    moverFantasma(e);
+  });
+  const terminarArrasto = async (soltou) => {
+    if (!arrasto) return;
+    const a = arrasto;
+    arrasto = null;
+    if (!a.iniciado) return;
+    a.fantasma.remove();
+    a.card.classList.remove("arrastando");
+    a.alvo?.classList.remove("receber");
+    document.body.classList.remove("arrastando-card");
+    ignorarClique = true;
+    setTimeout(() => (ignorarClique = false), 50);
+    if (soltou && a.alvo) {
+      const c = contatos.find((x) => x.id === a.id);
+      const destino = etapas.find((x) => x.id === a.alvo.dataset.etapa);
+      if (c && destino && etapaDe(c) !== destino.id) { await mover(c, destino.id); toast(`Movido para “${destino.nome}”`); }
+    }
+  };
+  document.addEventListener("pointerup", () => terminarArrasto(true));
+  document.addEventListener("pointercancel", () => terminarArrasto(false));
+
   function baixarCSV() {
     const rotulos = [];
     contatos.forEach((c) => (c.campos || []).forEach(([r]) => { if (!rotulos.includes(r)) rotulos.push(r); }));
-    const cab = ["Data", "Interesse", "Origem", "Lido", ...rotulos];
+    const nomeEtapa = (c) => (etapas.find((e) => e.id === etapaDe(c)) || {}).nome || "";
+    const cab = ["Data", "Etapa", "Interesse", "Origem", ...rotulos, "Anotações"];
     const cel = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const linhas = contatos.map((c) => [new Date(c.data).toLocaleString("pt-BR"), c.interesse, c.origem, c.lido ? "sim" : "não", ...rotulos.map((r) => valorDe(c, r))].map(cel).join(";"));
+    const linhas = contatos.map((c) => [new Date(c.data).toLocaleString("pt-BR"), nomeEtapa(c), c.interesse, c.origem, ...rotulos.map((r) => valorDe(c, r)), c.nota || ""].map(cel).join(";"));
     const blob = new Blob(["﻿" + [cab.map(cel).join(";"), ...linhas].join("\r\n")], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
