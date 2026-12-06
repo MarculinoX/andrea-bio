@@ -430,6 +430,55 @@
 
   /* ---------- contatos ---------- */
   const valorDe = (c, rotulo) => (c.campos || []).find(([r]) => r === rotulo)?.[1] || "";
+
+  /* ---------- Responder por e-mail: Gmail no navegador (computador) ou app do Gmail (celular) ---------- */
+  const SISTEMA = /Android/i.test(navigator.userAgent) ? "android"
+    : (/iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) ? "ios" : "computador";
+  const enc = encodeURIComponent;
+  const linksEmail = (c) => {
+    const para = valorDe(c, "E-mail");
+    const nome = valorDe(c, "Nome").split(" ")[0];
+    const assunto = "Seu contato pelo site — Andréa Balduino";
+    const corpo = `Olá${nome ? ", " + nome : ""}!\n\nObrigada pelo seu contato pelo site.\n\n\n\nUm abraço,\nAndréa Balduino`;
+    const conta = (C && C.geral && C.geral.email) || ""; // abre o Gmail já na conta profissional, se ela estiver logada
+    const web = `https://mail.google.com/mail/?${conta ? `authuser=${enc(conta)}&` : ""}view=cm&fs=1&to=${enc(para)}&su=${enc(assunto)}&body=${enc(corpo)}`;
+    return {
+      web,
+      outro: `mailto:${para}?subject=${enc(assunto)}&body=${enc(corpo)}`,
+      app: SISTEMA === "ios"
+        ? `googlegmail://co?to=${enc(para)}&subject=${enc(assunto)}&body=${enc(corpo)}`
+        : `intent:${para}?subject=${enc(assunto)}&body=${enc(corpo)}#Intent;scheme=mailto;package=com.google.android.gm;S.browser_fallback_url=${enc(web)};end`,
+      para,
+    };
+  };
+  const botoesEmail = (c) => {
+    const L = linksEmail(c);
+    if (!L.para) return "";
+    const celular = SISTEMA !== "computador";
+    const principal = celular
+      ? `<a class="btn small primary" href="${esc(L.app)}" data-gmail-app>Responder no Gmail</a>`
+      : `<a class="btn small primary" href="${esc(L.web)}" target="_blank" rel="noopener">Responder no Gmail</a>`;
+    return `${principal}
+      <details class="mais-email">
+        <summary class="btn small">Outras opções ▾</summary>
+        <div class="mais-email-lista">
+          <a href="${esc(L.web)}" target="_blank" rel="noopener">Gmail no navegador</a>
+          ${celular ? `<a href="${esc(L.app)}" data-gmail-app>App do Gmail</a>` : ""}
+          <a href="${esc(L.outro)}">Outro app de e-mail</a>
+          <button type="button" data-c-acao="copiar-email" data-id="${esc(c.id)}">Copiar endereço de e-mail</button>
+        </div>
+      </details>`;
+  };
+  // iPhone: se o app do Gmail não abrir (não instalado), avisa como seguir
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-gmail-app]");
+    if (!a || SISTEMA !== "ios") return;
+    setTimeout(() => { if (document.visibilityState === "visible") toast("O app do Gmail não abriu? Use “Outras opções → Gmail no navegador”.", true); }, 1800);
+  });
+  // fecha o menu "Outras opções" ao clicar fora
+  document.addEventListener("click", (e) => {
+    $$("details.mais-email[open]").forEach((d) => { if (!d.contains(e.target)) d.open = false; });
+  });
   const ROTULO_RAMO = { projeto: "Serviços e projetos", evento: "Palestras e eventos", outro: "Outros assuntos" };
   async function carregarContatos() {
     try {
@@ -464,7 +513,6 @@
       ${lista.length ? `<div class="lista">${lista.map((c) => {
         const tel = valorDe(c, "WhatsApp / telefone").replace(/\D/g, "");
         const wa = tel.length >= 10 ? (tel.length <= 11 ? "55" + tel : tel) : "";
-        const email = valorDe(c, "E-mail");
         return `<article class="lead ${c.lido ? "" : "novo"}">
           <div class="lead-topo">
             <strong>${esc(valorDe(c, "Nome") || "(sem nome)")}</strong>
@@ -473,7 +521,7 @@
           <div>${c.lido ? "" : '<span class="tag novo">novo</span> '}<span class="tag ${esc(c.ramo)}">${esc(c.interesse || ROTULO_RAMO[c.ramo] || "")}</span>${c.origem ? ` <span class="meta">· veio de: ${esc(c.origem)}</span>` : ""}</div>
           <dl>${(c.campos || []).map(([r, v]) => `<dt>${esc(r)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
           <div class="lead-acoes">
-            ${email ? `<a class="btn small" href="mailto:${esc(email)}?subject=${encodeURIComponent("Seu contato pelo site — Andréa Balduino")}">Responder por e-mail</a>` : ""}
+            ${botoesEmail(c)}
             ${wa ? `<a class="btn small" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
             <button type="button" class="btn small" data-c-acao="lido" data-id="${esc(c.id)}">${c.lido ? "Marcar como não lido" : "Marcar como lido"}</button>
             <button type="button" class="btn small" data-c-acao="copiar" data-id="${esc(c.id)}">Copiar</button>
@@ -494,6 +542,10 @@
         case "lido":
           await api("contatos/" + encodeURIComponent(c.id), { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ lido: !c.lido }) });
           c.lido = !c.lido; desenhaMenu(); desenhaContatos(); break;
+        case "copiar-email":
+          await navigator.clipboard.writeText(valorDe(c, "E-mail"));
+          b.closest("details").open = false;
+          toast("E-mail copiado ✓"); break;
         case "copiar":
           await navigator.clipboard.writeText([`${c.interesse} — ${new Date(c.data).toLocaleString("pt-BR")}`, ...(c.campos || []).map(([r, v]) => `${r}: ${v}`)].join("\n"));
           toast("Copiado ✓"); break;

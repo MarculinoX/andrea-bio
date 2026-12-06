@@ -145,3 +145,11 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; }
 .avisos .on { color: var(--ok); }
 .avisos .off { color: var(--soft); }
 .avisos .dica { font-size: .78rem; }
+
+/* Responder por e-mail: botão do Gmail + menu "Outras opções" */
+.mais-email { position: relative; }
+.mais-email > summary { list-style: none; }
+.mais-email > summary::-webkit-details-marker { display: none; }
+.mais-email-lista { position: absolute; left: 0; top: calc(100% + 6px); z-index: 15; min-width: 230px; display: grid; background: #fff; border: 1.5px solid var(--ink); border-radius: 14px; padding: 6px; box-shadow: 4px 4px 0 var(--ink); }
+.mais-email-lista a, .mais-email-lista button { display: block; text-align: left; font: 500 .85rem var(--sans); color: var(--ink); text-decoration: none; background: none; border: 0; border-radius: 10px; padding: 9px 12px; cursor: pointer; }
+.mais-email-lista a:hover, .mais-email-lista button:hover { background: rgba(133, 52, 191, .1); }
