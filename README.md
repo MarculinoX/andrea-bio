@@ -22,6 +22,14 @@ public/                 o site em si
 id_visual/              arquivos-fonte da identidade (NÃO vai para o GitHub nem para o site)
 ```
 
+## Publicar (GitHub → Netlify)
+
+Esta pasta está ligada ao repositório **github.com/MarculinoX/andrea-bio** (branch `main`). Cada envio para o GitHub faz o Netlify publicar sozinho, em cerca de 1 minuto.
+
+- **Pelo atalho:** dê dois cliques em **`publicar-site.bat`**, escreva uma descrição curta e confirme. Na primeira vez, abre a janela de login do GitHub: entre com a conta **MarculinoX**.
+- **Pelo terminal:** `git add -A`, `git commit -m "descrição"` e `git push`.
+- **O que não vai:** `id_visual/`, `.local/` e `node_modules/` nunca são enviados (`.gitignore`).
+
 ## Prévia local (antes de publicar)
 
 Dê dois cliques em **`ver-site-local.bat`**. Ele abre o painel em `http://localhost:8888/admin`; o site fica em `http://localhost:8888`. É preciso ter o Node.js instalado.
